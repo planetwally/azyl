@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Page not found — AZYL.ai</title>
+<meta name="description" content="This page could not be found."/>
+<meta name="theme-color" content="#1A1917"/>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/fonts.css"/>
+<link rel="stylesheet" href="/assets/azyl.css"/>
+<link rel="stylesheet" href="/assets/bar.css"/>
+<link rel="stylesheet" href="/assets/panels.css"/>
+<script>
+  (function (d) {
+    d.classList.add("js");
+    addEventListener("pagereveal", function (e) {
+      if (!e.viewTransition) return;
+      d.classList.add("vt-in", "vt");
+      e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
+    });
+    addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
+    // if the main script never arrives, show everything rather than leave sections hidden
+    setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
+  })(document.documentElement);
+</script>
+<script src="/assets/azyl.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li class="has-menu">
+        <a class="nav-link" href="/products/">Products <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <div class="menu">
+          <a href="/products/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
+          <a href="/products/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
+          <a href="/products/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
+          <a class="menu-all" href="/products/">All products</a>
+        </div>
+      </li>
+      <li><a class="nav-link" href="/#founder">Founder</a></li>
+    </ul>
+  </nav>
+  <a class="nav-contact" href="mailto:wally@azyl.ai" data-contact><span class="long">Get in touch</span><span class="short">Contact</span></a>
+  <button type="button" class="burger" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1h14M1 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+<section class="hero lost">
+  <div class="logo">
+    <svg class="mark" viewBox="0 0 120 82" width="120" height="82" aria-hidden="true"><path class="arc" d="M10,70 A56,56 0 0,1 110,70"/><circle class="dot" cx="60" cy="70" r="5.5"/></svg>
+    <p class="label rise d1">Error 404</p>
+  </div>
+  <h1 class="display rise d2">This page isn’t <em>in the harbor.</em></h1>
+  <p class="lead rise d3">The address may have changed, or it was never here.</p>
+  <div class="actions mid rise d4">
+    <a class="btn primary" href="/">Back to the home page <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn secondary" href="/products/">Products</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+        <p>Safe harbor for AI risk.</p>
+      </div>
+      <nav aria-label="Products">
+        <p class="label">Products</p>
+        <ul>
+        <li><a href="/products/agents/">AZYL.agents</a></li>
+        <li><a href="/products/memory/">AZYL.memory</a></li>
+        <li><a href="/products/inference/">AZYL.inference</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="label">Company</p>
+        <ul>
+          <li><a href="/#founder">Founder</a></li>
+          <li><a href="https://www.linkedin.com/in/planetwally" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          <li><a href="mailto:wally@azyl.ai" data-contact>Get in touch</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base"><span>© 2026 AZYL<span data-tld>.ai</span></span></div>
+  </div>
+</footer>
+</body>
+</html>

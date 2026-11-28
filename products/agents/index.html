@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AZYL.agents — All your agents, one harbor.</title>
+<meta name="description" content="AZYL.agents runs Claude, Grok, Hermes and local models as one team: shared rooms, a task board and an org chart, with every tool call on the record and every risky action waiting for your approval. Self-hosted, written in Rust."/>
+<meta name="theme-color" content="#1A1917"/>
+<meta name="robots" content="noindex"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="AZYL.ai"/>
+<meta property="og:title" content="AZYL.agents — All your agents, one harbor."/>
+<meta property="og:description" content="AZYL.agents runs Claude, Grok, Hermes and local models as one team: shared rooms, a task board and an org chart, with every tool call on the record and every risky action waiting for your approval. Self-hosted, written in Rust."/>
+<meta property="og:url" content="https://azyl.ai/products/agents/"/>
+<meta property="og:image" content="https://azyl.ai/img/og-agents.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="AZYL.agents — All your agents, one harbor."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="../../favicon.ico" sizes="any"/>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../../assets/fonts.css"/>
+<link rel="stylesheet" href="../../assets/azyl.css"/>
+<link rel="stylesheet" href="../../assets/bar.css"/>
+<link rel="stylesheet" href="../../assets/panels.css"/>
+<link rel="stylesheet" href="../../assets/product.css"/>
+<script>
+  (function (d) {
+    d.classList.add("js");
+    addEventListener("pagereveal", function (e) {
+      if (!e.viewTransition) return;
+      d.classList.add("vt-in", "vt");
+      e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
+    });
+    addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
+    // if the main script never arrives, show everything rather than leave sections hidden
+    setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
+  })(document.documentElement);
+</script>
+<script src="../../assets/azyl.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li class="has-menu">
+        <a class="nav-link" href="../../products/" aria-current="true">Products <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <div class="menu">
+          <a href="../../products/agents/" aria-current="page"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
+          <a href="../../products/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
+          <a href="../../products/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
+          <a class="menu-all" href="../../products/">All products</a>
+        </div>
+      </li>
+      <li><a class="nav-link" href="../../#founder">Founder</a></li>
+    </ul>
+  </nav>
+  <a class="nav-contact" href="mailto:wally@azyl.ai" data-contact><span class="long">Get in touch</span><span class="short">Contact</span></a>
+  <button type="button" class="burger" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1h14M1 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+
+<section class="hero product-hero">
+  <div class="logo">
+    <svg class="mark" viewBox="0 0 120 92" width="120" height="92" aria-hidden="true"><path class="ring a" d="M10,70 A56,56 0 0,1 110,70"/><path class="ring b" d="M10,70 A56,56 0 0,1 110,70"/><path class="ring c" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r1" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r2" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r3" d="M10,70 A56,56 0 0,1 110,70"/>
+        <path class="arc" d="M10,70 A56,56 0 0,1 110,70" fill="none" stroke="#D6D2CA" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="crew c1" cx="38" cy="86" r="3.5" fill="#4A4741"/>
+        <circle class="crew c2" cx="60" cy="86" r="3.5" fill="#4A4741"/>
+        <circle class="crew c3" cx="82" cy="86" r="3.5" fill="#4A4741"/>
+        <circle class="dot" cx="60" cy="70" r="5.5" fill="#DCFF2E"/>
+    </svg>
+    <h1 class="wordmark rise d1" aria-label="AZYL.agents"><span class="wordmark-azyl">AZYL</span><span class="wordmark-ai">.agents</span></h1>
+    <p class="tagline rise d2" data-taglines='["All your agents, one harbor.", "They do the work. You say yes.", "Every action on the record."]'><span class="tagline-line">All your agents, one harbor.</span></p>
+  </div>
+  <p class="lede rise d3">Run Claude, Grok, Hermes and your local models as one team: in shared rooms, on one task
+      board, under one org chart. Every tool call is on the record, and <em>every risky action waits for you.</em></p>
+  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one self-hosted 18&nbsp;MB binary · your keys stay with you</span></p>
+  <a class="cue" href="#tour">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+</section>
+
+<div class="wrap">
+
+
+  <div class="tilt">
+  <figure class="shot hero-shot">
+    <a class="zoom" href="img/room.webp" data-zoom data-focus="0.47,0.3">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/room-crop.webp" width="1520" height="1400"/>
+          <img src="img/room.webp" width="2880" height="1800"
+        alt="An AZYL.agents room called Release 2.4 readiness. Wally asks whether 2.4 can ship tonight. Vesper reports build-01&rsquo;s disk at 91 percent, files it as a fact and opens a ticket to delete old releases for Wally&rsquo;s go-ahead. Nova raises two risks and gives Vesper a task. Each reply shows its model, tokens, writing speed and a memory chip for what long-term memory recalled. The room state panel lists the go / no go meeting with its goals, the open task and a question for Wally, and the fact with its source." decoding="async"/>
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
+      </a>
+    <figcaption><span>A room: four agents on one release</span><span>Facts, tasks, meetings and memory on the record</span></figcaption>
+  </figure>
+  </div>
+
+  <!-- ── WHY ── -->
+  <section id="why" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">The problem</p>
+      <div>
+        <h2 class="h2">Your agents already outnumber your tabs. <em>Nobody is running the team.</em></h2>
+        <p class="intro">One agent lives in a terminal, another in a chat app, a third on a server in the
+          closet. Each has its own history, its own tools and its own idea of what you asked for. When they need each
+          other, you copy and paste between them. When one of them is about to delete something, you find out
+          afterwards, if at all.</p>
+        <p class="intro">AZYL.agents puts them in one place, with one set of rules: they work together, you
+          see everything they do, and only you can say yes to what matters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT IT DOES ── -->
+  <section id="tour" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">What it does</p>
+      <div>
+        <h2 class="h2">A team that works <em>while you watch.</em></h2>
+        <p class="intro">Agents keep their own strengths and their own vendors. AZYL gives them a place to
+          meet, a way to share work, and a chain of command that ends with you.</p>
+      </div>
+    </div>
+
+    <div class="bento">
+      <article class="tile surface glow t-rooms">
+        <div class="art" aria-hidden="true">
+          <div class="mini-room">
+            <div class="mr-head">
+              <span class="faces"><i style="--c:#DCFF2E">A</i><i style="--c:#7FD1FF">V</i><i style="--c:#C9A0FF">N</i><i style="--c:#FFB86B">Q</i></span>
+              <span class="mono dim">in turn · free discussion</span>
+            </div>
+            <p class="mr-line"><b style="--c:#7FD1FF">Vesper</b><span>/srv is at 91%, 45 GB free. <span class="at">@nova</span>, what&rsquo;s the risk?</span></p>
+            <p class="mr-line"><b style="--c:#C9A0FF">Nova</b><span>The rollback is untested since 2.2. Dry-run it first.</span></p>
+            <p class="mr-line"><b style="--c:#DCFF2E">Atlas</b><span>Agreed. T-3 is Vesper&rsquo;s, Nova reviews.</span></p>
+            <p class="mr-line pass"><b style="--c:#FFB86B">Quill</b><span class="mono dim">passed</span></p>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">01 · Rooms</span>
+          <h3>Several agents, one problem</h3>
+          <p>They answer in turn, together, or when mentioned, and hand questions to each other with an @mention. A
+            round where nobody has anything new is how they agree, and a limit stops two agents ping-ponging forever.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-approve">
+        <div class="art" aria-hidden="true">
+          <div class="mini-approve">
+            <div class="ma-top"><span class="amber mono">Needs your approval</span><span class="tier gated">gated</span></div>
+            <code>rm -rf /srv/releases/2.1.0 /srv/releases/2.2.3</code>
+            <div class="ma-btns"><span class="b-yes">Allow once</span><span class="b-no">Deny</span></div>
+            <span class="mono dim">denied in 5 min if unanswered</span>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">02 · Approvals</span>
+          <h3>Risky actions wait for you</h3>
+          <p>Every action is read, routine or gated, and anything unknown counts as gated. Gated means you see the exact
+            command first, at your desk or on your phone. No answer means no.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-evidence">
+        <div class="art" aria-hidden="true">
+          <div class="mini-ev">
+            <div class="ev"><span class="g">┊</span><span>terminal</span><span class="dim">df -h /srv</span><span class="tier read">read</span><span class="ok">✓ 0.4s</span></div>
+            <div class="ev"><span class="g">┊</span><span>Bash</span><span class="dim">git log v2.3..2.4</span><span class="tier read">read</span><span class="ok">✓ 0.2s</span></div>
+            <div class="fact"><span>disk.srv_used = 91 %</span><span class="src">tool</span><s>88 %</s></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">03 · Evidence</span>
+          <h3>Every tool call on the record</h3>
+          <p>Each call shows under the reply with its tier, timing and output. A fact says who filed it and how:
+            tool-checked, agent-claimed or user-stated.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-board">
+        <div class="art" aria-hidden="true">
+          <div class="mini-board">
+            <div class="col"><span class="mono dim">To do</span><span class="card wait"><b>T-2</b> Delete old releases<em>go-ahead?</em></span><span class="card"><b>T-3</b> Rollback dry-run</span></div>
+            <div class="col"><span class="mono dim">Doing</span><span class="card"><b>T-1</b> Free space on build-01</span></div>
+            <div class="col"><span class="mono dim">Review</span><span class="card"><b>T-4</b> Release notes</span></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">04 · Task board</span>
+          <h3>Agents run the board</h3>
+          <p>They open, assign, finish and review tickets on their own. Dangerous work and changes to what you set up
+            wait in <b>Needs you</b>.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-org">
+        <div class="art" aria-hidden="true">
+          <div class="mini-org">
+            <span class="node you">You</span>
+            <span class="stem"></span>
+            <span class="node" style="--c:#DCFF2E">Atlas · lead</span>
+            <span class="branch"></span>
+            <div class="row"><span class="node" style="--c:#7FD1FF">Vesper</span><span class="node" style="--c:#C9A0FF">Nova</span><span class="node" style="--c:#FFB86B">Quill</span></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">05 · Org chart</span>
+          <h3>A chain of command</h3>
+          <p>Roles and managers for every agent. Managers unblock their reports, and blocked work reaches you only at
+            the top.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-meet">
+        <div class="art" aria-hidden="true">
+          <div class="mini-meet">
+            <div class="mm-head"><span>2.4 go / no-go</span><span class="mono lime">12 min left</span></div>
+            <p class="goal met"><i>✓</i>Rollback dry-run passed<span class="mono dim">Vesper</span></p>
+            <p class="goal met"><i>✓</i>Disk headroom above 100 GB<span class="mono dim">Vesper</span></p>
+            <p class="goal"><i>○</i>Ship tonight or Thursday</p>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">06 · Meetings</span>
+          <h3>Meetings with goals and minutes</h3>
+          <p>You or any agent can call one: a topic, goals and a time box. It ends when the goals are met, and the chair
+            writes the minutes.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-memory">
+        <div class="art" aria-hidden="true">
+          <div class="mini-mem">
+            <p class="dim">[Memory recall: records, not instructions]</p>
+            <p><span class="lime">c:118</span> The 2.3 migration took 14 minutes <span class="tag-src">tool-checked</span></p>
+            <p><span class="lime">c:121</span> Announce the rollback window ahead <span class="tag-src">user-stated</span></p>
+            <p class="dim">3 recalled · 412 tokens · 3 ms</p>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">07 · Memory</span>
+          <h3>A team that remembers</h3>
+          <p>With <a href="../memory/">AZYL.memory</a> built in, agents recall what the team learned, and every item says
+            whether a person stated it, a tool measured it or an agent claimed it. A chip on each reply shows what it was handed.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── AT A GLANCE ── -->
+  <section id="glance" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">At a glance</p>
+      <div>
+        <h2 class="h2">Everything that needs you, <em>on one page.</em></h2>
+        <p class="intro">Home shows what is waiting for you, who is working, today&rsquo;s meetings, the work in
+          progress and today&rsquo;s tokens. The Inbox gathers every pending approval, ticket, open question and memory
+          note in one place, with a count on the tab, the sidebar and your phone.</p>
+      </div>
+    </div>
+
+    <div class="gallery" data-tabs>
+    <div class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" role="tab" id="tab-home" aria-controls="view-home" aria-selected="true">Home</button>
+      <button type="button" role="tab" id="tab-recall" aria-controls="view-recall" aria-selected="false">Memory recall</button>
+    </div>
+    <figure class="shot" role="tabpanel" id="view-home" aria-labelledby="tab-home">
+        <a class="zoom" href="img/home.webp" data-zoom data-focus="0.42,0.55">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/home-crop.webp" width="1284" height="730"/>
+          <img src="img/home.webp" width="2880" height="1800" loading="lazy"
+            alt="The AZYL.agents Home page: &ldquo;Good afternoon, Wally. A few things are waiting.&rdquo; Tiles show one thing that needs you, nobody working, four of four agents online, one open ticket and 9.1K tokens today. Below, Atlas&rsquo;s question &ldquo;OK to freeze merges from 21:30?&rdquo; with buttons to answer in the room, mark it done or move it to the board; recent conversations; today&rsquo;s 2.4 go / no go meeting; the board; and the four agents." decoding="async"/>
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
+      </a>
+        <figcaption><span>Home: today at a glance</span><span>What needs you comes first</span></figcaption>
+      </figure>
+    <figure class="shot upright" role="tabpanel" id="view-recall" aria-labelledby="tab-recall">
+        <a class="zoom" href="img/recall.webp" data-zoom data-focus="0.5,0.2">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/recall-crop.webp" width="1120" height="1150"/>
+          <img src="img/recall.webp" width="1120" height="1720" loading="lazy"
+            alt="The memory dialog for one of Vesper&rsquo;s replies: 19 items recalled in 1.2 milliseconds for the question &ldquo;When does the db-01 backup run now, and did last night&rsquo;s finish?&rdquo; Known claims are listed with their trust tier, such as user-stated &ldquo;The nightly backup on db-01 runs at 03:30&rdquo; and tool-checked &ldquo;build-01 /srv is 91% used&rdquo;, followed by the tool output records they came from." decoding="async"/>
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
+      </a>
+        <figcaption><span>What memory handed the agent</span><span>Per reply</span></figcaption>
+      </figure>
+    </div>
+
+    <details class="more mid">
+      <summary><span>Nine more things it does</span><i aria-hidden="true"></i></summary>
+      <div class="more-body">
+      <dl class="pages">
+      <div><dt>Inbox</dt><dd>Approvals, tickets waiting on you, open questions and memory notes, with browser and Android notifications.</dd></div>
+      <div><dt>Usage</dt><dd>Tokens, replies, writing speed and estimated cost per agent, per day and per conversation. Local models cost nothing.</dd></div>
+      <div><dt>Search</dt><dd>Ctrl+K searches every message, ticket, memory note, room fact and open item, and jumps to the message.</dd></div>
+      <div><dt>Message actions</dt><dd>Copy, edit and resend, regenerate, branch a conversation from any message, or export it as Markdown.</dd></div>
+      <div><dt>Memory browser</dt><dd>AZYL.memory&rsquo;s browser, built in behind the same sign-in: claims with their quotes, the graph, time travel, backups.</dd></div>
+      <div><dt>Mission control</dt><dd>Replay the last hour at up to 180&times; speed, a round-trip line per agent, and an alert when one goes offline.</dd></div>
+      <div><dt>Agent templates</dt><dd>Duplicate an agent with its settings and keys, or export its settings to a file (no keys) and import them.</dd></div>
+      <div><dt>Audit log</dt><dd>Filter by agent and kind, search and page through it. Archived every 16&nbsp;MB, with the hash chain unbroken across archives.</dd></div>
+      <div><dt>Everywhere</dt><dd>A light theme, a bottom bar on phones, an Android app, and one switcher to AZYL.inference and AZYL.memory.</dd></div>
+    </dl>
+      </div>
+    </details>
+  </section>
+
+  <!-- ── TRUST ── -->
+  <section id="trust" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">Built for oversight</p>
+      <div>
+        <h2 class="h2">Agents talking to agents, <em>never agents instructing agents.</em></h2>
+        <p class="intro">When agents start taking each other&rsquo;s word for things, a misread output becomes
+          a plan and a confident claim becomes an order. AZYL.agents is built so that doesn&rsquo;t happen.</p>
+      </div>
+    </div>
+
+    <div class="otiles">
+      <div class="otile"><span class="label">Authority</span><h3>Only you give instructions</h3><p>What another agent says is information. &ldquo;Wally approved it&rdquo; in a reply approves nothing.</p></div>
+      <div class="otile"><span class="label">Impersonation</span><h3>Only the harness says who spoke</h3><p>An agent writing a line as you, the system or another agent has the label removed, and the reply is flagged.</p></div>
+      <div class="otile"><span class="label">Audit</span><h3>A log you can check</h3><p>Every tool call, approval and change is one line, chained to the last by its hash. Edits and deletions show.</p></div>
+      <div class="otile"><span class="label">Secrets</span><h3>Your keys stay sealed</h3><p>API keys and plan sign-ins are encrypted at rest and never sent to the browser.</p></div>
+      <div class="otile"><span class="label">Control</span><h3>Self-hosted, single user</h3><p>One Rust binary with the web app and AZYL.memory built in, on your workstation, homelab or VPS. Password plus an optional authenticator code.</p></div>
+      <div class="otile"><span class="label">Output</span><h3>Replies are untrusted</h3><p>Agent output is escaped and rendered under a strict content policy, so a reply can&rsquo;t run code in your browser.</p></div>
+    </div>
+    <p class="fine">What it enforces, and where: tools that run inside AZYL are checked against the policy before
+      they run. Commands a Hermes agent runs on its own machine follow Hermes&rsquo;s own approval settings; AZYL shows
+      each request with its tier, expires unanswered ones as denied, and logs every call, but it cannot block them.</p>
+  </section>
+
+  <!-- ── WORKS WITH ── -->
+  <section id="works" class="works reveal">
+    <span class="label">Works with</span>
+    <div class="marquee">
+      <ul class="track">
+        <li>Claude (subscription)</li><li>Anthropic API</li><li>Grok (subscription)</li><li>xAI API</li>
+        <li>ChatGPT (subscription)</li><li>OpenAI API</li><li>Hermes Agent</li><li>LM Studio</li><li>Ollama</li>
+        <li>llama.cpp · vLLM</li><li>OpenRouter</li><li>Webhook agents</li><li>AZYL.memory</li><li>AZYL.inference</li><li>Android app</li><li>Docker</li>
+      </ul>
+      <ul class="track copy" aria-hidden="true">
+        <li>Claude (subscription)</li><li>Anthropic API</li><li>Grok (subscription)</li><li>xAI API</li>
+        <li>ChatGPT (subscription)</li><li>OpenAI API</li><li>Hermes Agent</li><li>LM Studio</li><li>Ollama</li>
+        <li>llama.cpp · vLLM</li><li>OpenRouter</li><li>Webhook agents</li><li>AZYL.memory</li><li>AZYL.inference</li><li>Android app</li><li>Docker</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── CLOSING ── -->
+  <section class="closing reveal">
+    <svg class="mark-echo" viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="6.500"/></svg>
+    <h2 class="h2">Your agents, working as a team, <em>answering to you.</em></h2>
+    <p class="lead">AZYL.agents is in early access. Tell us which agents you run and what you&rsquo;d like them to do together,
+      and we&rsquo;ll talk about whether it fits.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:wally@azyl.ai?subject=AZYL.agents%20early%20access" data-contact data-topic="AZYL.agents">Request early access <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn secondary" href="mailto:wally@azyl.ai?subject=AZYL.agents">wally@azyl.ai</a>
+    </div>
+    <p class="fine shots-note">The screenshots and the sketches above show AZYL.agents with a demo team; the agents, servers and data in them are illustrative.</p>
+  </section>
+
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+        <p>Safe harbor for AI risk.</p>
+      </div>
+      <nav aria-label="Products">
+        <p class="label">Products</p>
+        <ul>
+        <li><a href="../../products/agents/">AZYL.agents</a></li>
+        <li><a href="../../products/memory/">AZYL.memory</a></li>
+        <li><a href="../../products/inference/">AZYL.inference</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="label">Company</p>
+        <ul>
+          <li><a href="../../#founder">Founder</a></li>
+          <li><a href="https://www.linkedin.com/in/planetwally" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          <li><a href="mailto:wally@azyl.ai" data-contact>Get in touch</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base"><span>© 2026 AZYL<span data-tld>.ai</span></span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AZYL.inference — Your models, on your hardware.</title>
+<meta name="description" content="AZYL.inference runs local models on a llama.cpp-based engine without the command line: it installs and supervises the engine, loads models when asked and unloads them when idle, and puts context, concurrency and every other setting on one page. From your desk or your phone. Written in Rust."/>
+<meta name="theme-color" content="#1A1917"/>
+<meta name="robots" content="noindex"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="AZYL.ai"/>
+<meta property="og:title" content="AZYL.inference — Your models, on your hardware."/>
+<meta property="og:description" content="AZYL.inference runs local models on a llama.cpp-based engine without the command line: it installs and supervises the engine, loads models when asked and unloads them when idle, and puts context, concurrency and every other setting on one page. From your desk or your phone. Written in Rust."/>
+<meta property="og:url" content="https://azyl.ai/products/inference/"/>
+<meta property="og:image" content="https://azyl.ai/img/og-inference.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="AZYL.inference — Your models, on your hardware."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="../../favicon.ico" sizes="any"/>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../../assets/fonts.css"/>
+<link rel="stylesheet" href="../../assets/azyl.css"/>
+<link rel="stylesheet" href="../../assets/bar.css"/>
+<link rel="stylesheet" href="../../assets/panels.css"/>
+<link rel="stylesheet" href="../../assets/product.css"/>
+<script>
+  (function (d) {
+    d.classList.add("js");
+    addEventListener("pagereveal", function (e) {
+      if (!e.viewTransition) return;
+      d.classList.add("vt-in", "vt");
+      e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
+    });
+    addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
+    // if the main script never arrives, show everything rather than leave sections hidden
+    setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
+  })(document.documentElement);
+</script>
+<script src="../../assets/azyl.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li class="has-menu">
+        <a class="nav-link" href="../../products/" aria-current="true">Products <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <div class="menu">
+          <a href="../../products/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
+          <a href="../../products/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
+          <a href="../../products/inference/" aria-current="page"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
+          <a class="menu-all" href="../../products/">All products</a>
+        </div>
+      </li>
+      <li><a class="nav-link" href="../../#founder">Founder</a></li>
+    </ul>
+  </nav>
+  <a class="nav-contact" href="mailto:wally@azyl.ai" data-contact><span class="long">Get in touch</span><span class="short">Contact</span></a>
+  <button type="button" class="burger" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1h14M1 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+
+<section class="hero product-hero">
+  <div class="logo">
+    <svg class="mark" viewBox="0 0 120 92" width="120" height="92" aria-hidden="true"><path class="ring a" d="M10,70 A56,56 0 0,1 110,70"/><path class="ring b" d="M10,70 A56,56 0 0,1 110,70"/><path class="ring c" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r1" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r2" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r3" d="M10,70 A56,56 0 0,1 110,70"/>
+        <path class="arc" d="M10,70 A56,56 0 0,1 110,70" fill="none" stroke="#D6D2CA" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="dot logo-bot"><g transform="translate(60 70) scale(2.25) translate(-13 -13.5)" shape-rendering="crispEdges"><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="9" width="6" height="1" fill="#DCFF2E"/><rect x="19" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="11" y="10" width="4" height="1" fill="#DCFF2E"/><rect x="20" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="11" y="11" width="4" height="1" fill="#DCFF2E"/><rect x="20" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="11" y="13" width="4" height="1" fill="#DCFF2E"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="2" height="1" fill="#DCFF2E"/><rect x="10" y="14" width="6" height="1" fill="#DCFF2E"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/><g class="logo-eyes"><rect x="7" y="9" width="3" height="1" fill="#1A1917"/><rect x="16" y="9" width="3" height="1" fill="#1A1917"/><rect x="6" y="10" width="1" height="1" fill="#1A1917"/><rect x="7" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="10" width="2" height="1" fill="#1A1917"/><rect x="15" y="10" width="1" height="1" fill="#1A1917"/><rect x="16" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="10" width="2" height="1" fill="#1A1917"/><rect x="6" y="11" width="1" height="1" fill="#1A1917"/><rect x="7" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="11" width="2" height="1" fill="#1A1917"/><rect x="15" y="11" width="1" height="1" fill="#1A1917"/><rect x="16" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="11" width="2" height="1" fill="#1A1917"/><rect x="6" y="12" width="5" height="1" fill="#1A1917"/><rect x="15" y="12" width="5" height="1" fill="#1A1917"/><rect x="6" y="13" width="3" height="1" fill="#1A1917"/><rect x="9" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="10" y="13" width="1" height="1" fill="#1A1917"/><rect x="15" y="13" width="3" height="1" fill="#1A1917"/><rect x="18" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="19" y="13" width="1" height="1" fill="#1A1917"/><rect x="7" y="14" width="3" height="1" fill="#1A1917"/><rect x="16" y="14" width="3" height="1" fill="#1A1917"/></g></g></g>
+    </svg>
+    <h1 class="wordmark rise d1" aria-label="AZYL.inference"><span class="wordmark-azyl">AZYL</span><span class="wordmark-ai">.inference</span></h1>
+    <p class="tagline rise d2" data-taglines='["Your models, on your hardware.", "Loaded when needed. Gone when not.", "Local inference, no terminal."]'><span class="tagline-line">Your models, on your hardware.</span></p>
+  </div>
+  <p class="lede rise d3">Run local models on your own GPU without the command line. AZYL.inference installs and runs
+      a llama.cpp-based engine for you, loads models when they&rsquo;re asked for and lets them go when they&rsquo;re not, and puts every
+      setting that matters on one page, <em>with a friendly face on whatever is running.</em></p>
+  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one 7&nbsp;MB binary · llama.cpp-based engine underneath · nothing leaves your machine</span></p>
+  <a class="cue" href="#tour">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+</section>
+
+<div class="wrap">
+
+
+  <div class="tilt">
+  <figure class="shot hero-shot">
+    <a class="zoom" href="img/status-working.webp" data-zoom data-focus="0.59,0.33">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/status-working-crop.webp" width="900" height="560"/>
+          <img src="img/status-working.webp" width="2880" height="1800"
+        alt="The AZYL.inference status page. The pixel mascot, a lime dot with big eyes under a silver arc, sits above the words &ldquo;vesper is working&rdquo;: 17.4 GB all on GPU, 16K context, GPU 99% busy. Below are tiles for the engine status, its address, one loaded model and VRAM use on an AMD Radeon RX 7900 XTX, and the loaded model with an Unload button. The sidebar lists the engine, chat and two models." decoding="async"/>
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
+      </a>
+    <figcaption><span>The status page: a model at work on a Radeon RX 7900 XTX</span><span>Live: what&rsquo;s loaded, VRAM, GPU</span></figcaption>
+  </figure>
+  </div>
+
+  <!-- ── WHY ── -->
+  <section id="why" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">The problem</p>
+      <div>
+        <h2 class="h2">Local models are free to run. <em>Let&rsquo;s make running them simple and clean.</em></h2>
+        <p class="intro">One tool wants to own your desktop. The other wants environment variables. The context
+          window hides in a Modelfile, concurrency in a variable you set before the server starts, and what&rsquo;s using
+          your VRAM in a command you have to remember. Your agents reach the model through an OpenAI endpoint that
+          can&rsquo;t even say how much context it needs.</p>
+        <p class="intro">AZYL.inference runs the engine for you and puts every one of those settings on a page,
+          where you can see them, change them, and watch what they do.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT IT DOES ── -->
+  <section id="tour" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">What it does</p>
+      <div>
+        <h2 class="h2">Your GPU, <em>run like a small server.</em></h2>
+        <p class="intro">A llama.cpp-based engine does the inference. AZYL.inference does everything around it: installing it,
+          keeping it running, deciding what&rsquo;s in memory, and showing you, at a glance, what it&rsquo;s doing.</p>
+      </div>
+    </div>
+
+    <div class="bento">
+      <article class="tile surface glow t-engine">
+        <div class="art" aria-hidden="true">
+          <div class="mini-status">
+            <svg class="pix" viewBox="-2 -5 30 27" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="8" height="1" fill="#E4E0D8"/><rect x="7" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="16" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="5" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="18" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="4" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="20" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="3" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="21" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="22" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="23" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="23" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="1" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="9" width="3" height="1" fill="#1A1917"/><rect x="10" y="9" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="9" width="3" height="1" fill="#1A1917"/><rect x="19" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="10" width="1" height="1" fill="#1A1917"/><rect x="7" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="10" width="2" height="1" fill="#1A1917"/><rect x="11" y="10" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="10" width="1" height="1" fill="#1A1917"/><rect x="16" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="10" width="2" height="1" fill="#1A1917"/><rect x="20" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="11" width="1" height="1" fill="#1A1917"/><rect x="7" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="11" width="2" height="1" fill="#1A1917"/><rect x="11" y="11" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="11" width="1" height="1" fill="#1A1917"/><rect x="16" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="11" width="2" height="1" fill="#1A1917"/><rect x="20" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="12" width="5" height="1" fill="#1A1917"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="12" width="5" height="1" fill="#1A1917"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="13" width="3" height="1" fill="#1A1917"/><rect x="9" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="10" y="13" width="1" height="1" fill="#1A1917"/><rect x="11" y="13" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="13" width="3" height="1" fill="#1A1917"/><rect x="18" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="19" y="13" width="1" height="1" fill="#1A1917"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="2" height="1" fill="#DCFF2E"/><rect x="7" y="14" width="3" height="1" fill="#1A1917"/><rect x="10" y="14" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="14" width="3" height="1" fill="#1A1917"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/><rect x="-1" y="4" width="1" height="1" fill="#DCFF2E"/><rect x="-2" y="5" width="1" height="1" fill="#DCFF2E"/><rect x="-1" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="0" y="5" width="1" height="1" fill="#DCFF2E"/><rect x="-1" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="26" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="25" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="26" y="7" width="1" height="1" fill="#F4FFC2"/><rect x="27" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="26" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="3" y="-4" width="1" height="1" fill="#DCFF2E"/><rect x="2" y="-3" width="1" height="1" fill="#DCFF2E"/><rect x="3" y="-3" width="1" height="1" fill="#F4FFC2"/><rect x="4" y="-3" width="1" height="1" fill="#DCFF2E"/><rect x="3" y="-2" width="1" height="1" fill="#DCFF2E"/></svg>
+            <div>
+              <div class="ms-title"><b>vesper</b> is working</div>
+              <div class="ms-sub mono dim">17.4 GB all on GPU · 16K context · GPU 99% busy</div>
+              <div class="ms-meters">
+                <div class="meter"><span class="mono dim">VRAM</span><span class="bar"><i style="--w:81%"></i></span><span class="mono">19.5 / 24 GB</span></div>
+                <div class="meter"><span class="mono dim">RAM</span><span class="bar"><i style="--w:24%"></i></span><span class="mono">11.2 / 46 GB</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">01 · The engine</span>
+          <h3>llama.cpp, without the terminal</h3>
+          <p>One click installs the llama.cpp-based engine from its official release, with the ROCm libraries for AMD cards, into your home
+            folder. AZYL starts it, stops it, updates it and brings it back after a crash. Its log is one click away.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-dynamic">
+        <div class="art" aria-hidden="true">
+          <div class="mini-load">
+            <div class="ld on"><i class="d"></i><span>vesper</span><span class="dim">unloads in 4 min</span></div>
+            <div class="ld go"><i class="d"></i><span>qwen3.8:27b</span><span class="dim">loading…</span></div>
+            <div class="ld"><i class="d"></i><span>nomic-embed</span><span class="dim">on first request</span></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">02 · Dynamic loading</span>
+          <h3>Loaded when asked, gone when idle</h3>
+          <p>A model loads the moment an app asks for it and unloads when it&rsquo;s been idle long enough. Keep one
+            warm for good, preload the ones you need at startup, or load and unload by hand.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-tune">
+        <div class="art" aria-hidden="true">
+          <div class="mini-tune">
+            <div class="tune-row"><span class="mono dim">Parallel requests</span><div class="chips"><span>1</span><span>2</span><span class="on">4</span><span>8</span></div></div>
+            <div class="tune-row"><span class="mono dim">Context window</span><div class="chips"><span>8K</span><span>16K</span><span>24K</span><span class="on">32K</span><span>48K</span><span>64K</span></div></div>
+            <div class="tune-row"><span class="mono dim">Context cache</span><div class="chips"><span>f16</span><span class="on">q8_0</span><span>q4_0</span></div></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">03 · Concurrency &amp; context</span>
+          <h3>Tune it like a server</h3>
+          <p>Parallel requests per model, models in memory at once, context windows from 4K to 256K, flash attention and
+            a leaner context cache. Save, and it restarts the engine for you.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-model">
+        <div class="art" aria-hidden="true">
+          <div class="mini-model">
+            <div class="mm-name"><span>vesper</span><span class="dim">from qwen3.8:27b · no extra space</span></div>
+            <div class="kv"><span>num_ctx</span><span>16384</span><span>temperature</span><span>1.0</span><span>top_k</span><span>20</span><span>system</span><span>&ldquo;You are Vesper…&rdquo;</span></div>
+            <div class="mm-apps"><span>CHAT</span><span>AZYL.AGENTS</span><span>/v1 APPS</span></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">04 · Settings in the model</span>
+          <h3>Every app gets the same model</h3>
+          <p>Context, sampling and the system prompt are saved into the model itself, so apps on the OpenAI-compatible
+            endpoint get them too. Make a named copy per agent, rename it, and nothing is duplicated.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-import">
+        <div class="art" aria-hidden="true">
+          <div class="mini-import">
+            <div class="imp-file">Qwen3.8-27B-Q4_K_M.gguf<span class="dim">LM Studio · 16.2 GB · vision projector found</span></div>
+            <div class="imp-phase"><span class="dim">Importing into the engine</span><span>10.6 / 17.1 GB</span></div>
+            <div class="imp-bar"><i></i></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">05 · Bring your models</span>
+          <h3>From LM Studio in a minute</h3>
+          <p>It finds the GGUFs LM Studio downloaded, with their vision projectors, and imports them, keeping the sampling
+            each file recommends. Or search Hugging Face and see what fits first.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-remote">
+        <div class="art" aria-hidden="true">
+          <div class="mini-remote">
+            <div class="phone"><svg class="pix" viewBox="-2 -5 30 27" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="8" height="1" fill="#E4E0D8"/><rect x="7" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="16" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="5" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="18" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="4" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="20" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="3" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="21" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="22" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="23" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="23" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="1" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="9" width="3" height="1" fill="#1A1917"/><rect x="10" y="9" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="9" width="3" height="1" fill="#1A1917"/><rect x="19" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="10" width="1" height="1" fill="#1A1917"/><rect x="7" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="10" width="2" height="1" fill="#1A1917"/><rect x="11" y="10" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="10" width="1" height="1" fill="#1A1917"/><rect x="16" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="10" width="2" height="1" fill="#1A1917"/><rect x="20" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="11" width="1" height="1" fill="#1A1917"/><rect x="7" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="11" width="2" height="1" fill="#1A1917"/><rect x="11" y="11" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="11" width="1" height="1" fill="#1A1917"/><rect x="16" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="11" width="2" height="1" fill="#1A1917"/><rect x="20" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="12" width="5" height="1" fill="#1A1917"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="12" width="5" height="1" fill="#1A1917"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="13" width="3" height="1" fill="#1A1917"/><rect x="9" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="10" y="13" width="1" height="1" fill="#1A1917"/><rect x="11" y="13" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="13" width="3" height="1" fill="#1A1917"/><rect x="18" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="19" y="13" width="1" height="1" fill="#1A1917"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="2" height="1" fill="#DCFF2E"/><rect x="7" y="14" width="3" height="1" fill="#1A1917"/><rect x="10" y="14" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="14" width="3" height="1" fill="#1A1917"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/></svg><b>vesper is ready</b><i class="on"></i><i></i><i></i></div>
+            <div class="rm-lines">
+              <span class="url">https://workstation.your-tailnet.ts.net:8092</span>
+              <span><span class="ok">✓</span> you@tailnet · the owner</span>
+              <span><span class="no">✕</span> anyone else · not allowed</span>
+            </div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">06 · From anywhere</span>
+          <h3>Your phone, over your tailnet</h3>
+          <p>One switch publishes it privately with Tailscale. Only your Tailscale account gets in, with no password and
+            nothing open to the internet, and there&rsquo;s an Android app for it.</p>
+        </div>
+      </article>
+
+      <article class="tile surface glow t-moods">
+        <div class="art" aria-hidden="true">
+          <div class="mini-moods">
+            <div class="mood"><svg class="pix" viewBox="-2 -5 30 27" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="8" height="1" fill="#4A4741"/><rect x="7" y="2" width="3" height="1" fill="#4A4741"/><rect x="16" y="2" width="3" height="1" fill="#4A4741"/><rect x="5" y="3" width="3" height="1" fill="#4A4741"/><rect x="18" y="3" width="3" height="1" fill="#4A4741"/><rect x="4" y="4" width="2" height="1" fill="#4A4741"/><rect x="20" y="4" width="2" height="1" fill="#4A4741"/><rect x="3" y="5" width="2" height="1" fill="#4A4741"/><rect x="21" y="5" width="2" height="1" fill="#4A4741"/><rect x="2" y="6" width="2" height="1" fill="#4A4741"/><rect x="22" y="6" width="2" height="1" fill="#4A4741"/><rect x="2" y="7" width="1" height="1" fill="#4A4741"/><rect x="23" y="7" width="1" height="1" fill="#4A4741"/><rect x="1" y="8" width="2" height="1" fill="#4A4741"/><rect x="23" y="8" width="2" height="1" fill="#4A4741"/><rect x="1" y="9" width="1" height="1" fill="#4A4741"/><rect x="24" y="9" width="1" height="1" fill="#4A4741"/><rect x="1" y="10" width="1" height="1" fill="#4A4741"/><rect x="24" y="10" width="1" height="1" fill="#4A4741"/><rect x="1" y="11" width="1" height="1" fill="#4A4741"/><rect x="24" y="11" width="1" height="1" fill="#4A4741"/><rect x="1" y="12" width="1" height="1" fill="#4A4741"/><rect x="24" y="12" width="1" height="1" fill="#4A4741"/><rect x="1" y="13" width="1" height="1" fill="#4A4741"/><rect x="24" y="13" width="1" height="1" fill="#4A4741"/><g opacity="0.6"><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="14" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="16" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="16" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="12" width="1" height="1" fill="#1A1917"/><rect x="7" y="12" width="3" height="1" fill="#DCFF2E"/><rect x="10" y="12" width="1" height="1" fill="#1A1917"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="12" width="1" height="1" fill="#1A1917"/><rect x="16" y="12" width="3" height="1" fill="#DCFF2E"/><rect x="19" y="12" width="1" height="1" fill="#1A1917"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="2" height="1" fill="#DCFF2E"/><rect x="7" y="13" width="3" height="1" fill="#1A1917"/><rect x="10" y="13" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="13" width="3" height="1" fill="#1A1917"/><rect x="19" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="14" height="1" fill="#DCFF2E"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/></g><rect x="20" y="-1" width="1" height="1" fill="#8C877F"/><rect x="21" y="-1" width="1" height="1" fill="#8C877F"/><rect x="22" y="-1" width="1" height="1" fill="#8C877F"/><rect x="21" y="0" width="1" height="1" fill="#8C877F"/><rect x="20" y="1" width="1" height="1" fill="#8C877F"/><rect x="21" y="1" width="1" height="1" fill="#8C877F"/><rect x="22" y="1" width="1" height="1" fill="#8C877F"/><rect x="23" y="-4" width="1" height="1" fill="#8C877F"/><rect x="24" y="-4" width="1" height="1" fill="#8C877F"/><rect x="25" y="-4" width="1" height="1" fill="#8C877F"/><rect x="24" y="-3" width="1" height="1" fill="#8C877F"/><rect x="23" y="-2" width="1" height="1" fill="#8C877F"/><rect x="24" y="-2" width="1" height="1" fill="#8C877F"/><rect x="25" y="-2" width="1" height="1" fill="#8C877F"/></svg><span class="mono">Asleep</span></div>
+            <div class="mood"><svg class="pix" viewBox="-2 -5 30 27" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="8" height="1" fill="#DCFF2E"/><rect x="7" y="2" width="3" height="1" fill="#DCFF2E"/><rect x="16" y="2" width="3" height="1" fill="#3A3833"/><rect x="5" y="3" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="3" width="3" height="1" fill="#3A3833"/><rect x="4" y="4" width="2" height="1" fill="#DCFF2E"/><rect x="20" y="4" width="2" height="1" fill="#3A3833"/><rect x="3" y="5" width="2" height="1" fill="#DCFF2E"/><rect x="21" y="5" width="2" height="1" fill="#3A3833"/><rect x="2" y="6" width="2" height="1" fill="#DCFF2E"/><rect x="22" y="6" width="2" height="1" fill="#3A3833"/><rect x="2" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="23" y="7" width="1" height="1" fill="#3A3833"/><rect x="1" y="8" width="2" height="1" fill="#DCFF2E"/><rect x="23" y="8" width="2" height="1" fill="#3A3833"/><rect x="1" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="24" y="9" width="1" height="1" fill="#3A3833"/><rect x="1" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="24" y="10" width="1" height="1" fill="#3A3833"/><rect x="1" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="24" y="11" width="1" height="1" fill="#3A3833"/><rect x="1" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="24" y="12" width="1" height="1" fill="#3A3833"/><rect x="1" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="24" y="13" width="1" height="1" fill="#3A3833"/><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="9" width="3" height="1" fill="#1A1917"/><rect x="10" y="9" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="9" width="3" height="1" fill="#1A1917"/><rect x="19" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="10" width="1" height="1" fill="#1A1917"/><rect x="7" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="10" width="2" height="1" fill="#1A1917"/><rect x="11" y="10" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="10" width="1" height="1" fill="#1A1917"/><rect x="16" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="10" width="2" height="1" fill="#1A1917"/><rect x="20" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="11" width="1" height="1" fill="#1A1917"/><rect x="7" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="11" width="2" height="1" fill="#1A1917"/><rect x="11" y="11" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="11" width="1" height="1" fill="#1A1917"/><rect x="16" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="11" width="2" height="1" fill="#1A1917"/><rect x="20" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="12" width="5" height="1" fill="#1A1917"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="12" width="5" height="1" fill="#1A1917"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="13" width="3" height="1" fill="#1A1917"/><rect x="9" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="10" y="13" width="1" height="1" fill="#1A1917"/><rect x="11" y="13" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="13" width="3" height="1" fill="#1A1917"/><rect x="18" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="19" y="13" width="1" height="1" fill="#1A1917"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="2" height="1" fill="#DCFF2E"/><rect x="7" y="14" width="3" height="1" fill="#1A1917"/><rect x="10" y="14" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="14" width="3" height="1" fill="#1A1917"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/></svg><span class="mono">Loading</span></div>
+            <div class="mood"><svg class="pix" viewBox="-2 -5 30 27" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="8" height="1" fill="#E4E0D8"/><rect x="7" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="16" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="5" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="18" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="4" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="20" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="3" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="21" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="22" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="23" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="23" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="1" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="9" width="3" height="1" fill="#1A1917"/><rect x="10" y="9" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="9" width="3" height="1" fill="#1A1917"/><rect x="19" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="10" width="1" height="1" fill="#1A1917"/><rect x="7" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="10" width="2" height="1" fill="#1A1917"/><rect x="11" y="10" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="10" width="1" height="1" fill="#1A1917"/><rect x="16" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="10" width="2" height="1" fill="#1A1917"/><rect x="20" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="11" width="1" height="1" fill="#1A1917"/><rect x="7" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="11" width="2" height="1" fill="#1A1917"/><rect x="11" y="11" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="11" width="1" height="1" fill="#1A1917"/><rect x="16" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="11" width="2" height="1" fill="#1A1917"/><rect x="20" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="12" width="5" height="1" fill="#1A1917"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="12" width="5" height="1" fill="#1A1917"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="13" width="3" height="1" fill="#1A1917"/><rect x="9" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="10" y="13" width="1" height="1" fill="#1A1917"/><rect x="11" y="13" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="13" width="3" height="1" fill="#1A1917"/><rect x="18" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="19" y="13" width="1" height="1" fill="#1A1917"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="2" height="1" fill="#DCFF2E"/><rect x="7" y="14" width="3" height="1" fill="#1A1917"/><rect x="10" y="14" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="14" width="3" height="1" fill="#1A1917"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/></svg><span class="mono">Ready</span></div>
+            <div class="mood lit"><svg class="pix" viewBox="-2 -5 30 27" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="8" height="1" fill="#E4E0D8"/><rect x="7" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="16" y="2" width="3" height="1" fill="#E4E0D8"/><rect x="5" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="18" y="3" width="3" height="1" fill="#E4E0D8"/><rect x="4" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="20" y="4" width="2" height="1" fill="#E4E0D8"/><rect x="3" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="21" y="5" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="22" y="6" width="2" height="1" fill="#E4E0D8"/><rect x="2" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="23" y="7" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="23" y="8" width="2" height="1" fill="#E4E0D8"/><rect x="1" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="9" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="10" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="11" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="12" width="1" height="1" fill="#E4E0D8"/><rect x="1" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="24" y="13" width="1" height="1" fill="#E4E0D8"/><rect x="11" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="12" y="5" width="3" height="1" fill="#DCFF2E"/><rect x="9" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="10" y="6" width="1" height="1" fill="#F4FFC2"/><rect x="11" y="6" width="6" height="1" fill="#DCFF2E"/><rect x="7" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="8" y="7" width="2" height="1" fill="#6F8514"/><rect x="10" y="7" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="7" width="2" height="1" fill="#6F8514"/><rect x="18" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="8" width="1" height="1" fill="#6F8514"/><rect x="8" y="8" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="8" width="1" height="1" fill="#6F8514"/><rect x="19" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="7" y="9" width="3" height="1" fill="#1A1917"/><rect x="10" y="9" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="9" width="3" height="1" fill="#1A1917"/><rect x="19" y="9" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="10" width="1" height="1" fill="#1A1917"/><rect x="7" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="10" width="2" height="1" fill="#1A1917"/><rect x="11" y="10" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="10" width="1" height="1" fill="#1A1917"/><rect x="16" y="10" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="10" width="2" height="1" fill="#1A1917"/><rect x="20" y="10" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="11" width="1" height="1" fill="#1A1917"/><rect x="7" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="9" y="11" width="2" height="1" fill="#1A1917"/><rect x="11" y="11" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="11" width="1" height="1" fill="#1A1917"/><rect x="16" y="11" width="2" height="1" fill="#F3F1EC"/><rect x="18" y="11" width="2" height="1" fill="#1A1917"/><rect x="20" y="11" width="1" height="1" fill="#DCFF2E"/><rect x="5" y="12" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="12" width="5" height="1" fill="#1A1917"/><rect x="11" y="12" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="12" width="5" height="1" fill="#1A1917"/><rect x="20" y="12" width="1" height="1" fill="#AFCB22"/><rect x="5" y="13" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="13" width="3" height="1" fill="#1A1917"/><rect x="9" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="10" y="13" width="1" height="1" fill="#1A1917"/><rect x="11" y="13" width="4" height="1" fill="#DCFF2E"/><rect x="15" y="13" width="3" height="1" fill="#1A1917"/><rect x="18" y="13" width="1" height="1" fill="#F3F1EC"/><rect x="19" y="13" width="1" height="1" fill="#1A1917"/><rect x="20" y="13" width="1" height="1" fill="#AFCB22"/><rect x="5" y="14" width="2" height="1" fill="#DCFF2E"/><rect x="7" y="14" width="3" height="1" fill="#1A1917"/><rect x="10" y="14" width="6" height="1" fill="#DCFF2E"/><rect x="16" y="14" width="3" height="1" fill="#1A1917"/><rect x="19" y="14" width="2" height="1" fill="#AFCB22"/><rect x="5" y="15" width="1" height="1" fill="#DCFF2E"/><rect x="6" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="8" y="15" width="10" height="1" fill="#DCFF2E"/><rect x="18" y="15" width="2" height="1" fill="#FF8A6E"/><rect x="20" y="15" width="1" height="1" fill="#AFCB22"/><rect x="5" y="16" width="6" height="1" fill="#DCFF2E"/><rect x="11" y="16" width="1" height="1" fill="#1A1917"/><rect x="12" y="16" width="2" height="1" fill="#DCFF2E"/><rect x="14" y="16" width="1" height="1" fill="#1A1917"/><rect x="15" y="16" width="3" height="1" fill="#DCFF2E"/><rect x="18" y="16" width="3" height="1" fill="#AFCB22"/><rect x="6" y="17" width="6" height="1" fill="#DCFF2E"/><rect x="12" y="17" width="2" height="1" fill="#1A1917"/><rect x="14" y="17" width="3" height="1" fill="#DCFF2E"/><rect x="17" y="17" width="3" height="1" fill="#AFCB22"/><rect x="6" y="18" width="10" height="1" fill="#DCFF2E"/><rect x="16" y="18" width="4" height="1" fill="#AFCB22"/><rect x="7" y="19" width="6" height="1" fill="#DCFF2E"/><rect x="13" y="19" width="6" height="1" fill="#AFCB22"/><rect x="9" y="20" width="3" height="1" fill="#DCFF2E"/><rect x="12" y="20" width="5" height="1" fill="#AFCB22"/><rect x="11" y="21" width="4" height="1" fill="#AFCB22"/><rect x="-1" y="4" width="1" height="1" fill="#DCFF2E"/><rect x="-2" y="5" width="1" height="1" fill="#DCFF2E"/><rect x="-1" y="5" width="1" height="1" fill="#F4FFC2"/><rect x="0" y="5" width="1" height="1" fill="#DCFF2E"/><rect x="-1" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="26" y="6" width="1" height="1" fill="#DCFF2E"/><rect x="25" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="26" y="7" width="1" height="1" fill="#F4FFC2"/><rect x="27" y="7" width="1" height="1" fill="#DCFF2E"/><rect x="26" y="8" width="1" height="1" fill="#DCFF2E"/><rect x="3" y="-4" width="1" height="1" fill="#DCFF2E"/><rect x="2" y="-3" width="1" height="1" fill="#DCFF2E"/><rect x="3" y="-3" width="1" height="1" fill="#F4FFC2"/><rect x="4" y="-3" width="1" height="1" fill="#DCFF2E"/><rect x="3" y="-2" width="1" height="1" fill="#DCFF2E"/></svg><span class="mono">Working</span></div>
+          </div>
+        </div>
+        <div class="tile-text">
+          <span class="label">07 · At a glance</span>
+          <h3>A status page you can leave open</h3>
+          <p>The AZYL dot sleeps when nothing is loaded, raises its shield while a model loads, waits with big eyes when
+            one is ready, and gets busy while it generates. The numbers are right underneath.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── NEW IN 1.1 ── -->
+  <section id="new" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">New in 1.1</p>
+      <div>
+        <h2 class="h2">Find a model that fits. <em>Run one bigger than your GPU.</em></h2>
+        <p class="intro">Search Hugging Face from the app and see, before you download, whether each
+          quantization fits on your GPU for the context window and parallel requests you run. Then let a second engine
+          take the one model that never would.</p>
+      </div>
+    </div>
+
+    <div class="duo">
+      <figure class="shot">
+        <a class="zoom" href="img/hugging-face.webp" data-zoom data-focus="0.5,0.5">
+        <picture>
+          <img src="img/hugging-face.webp" width="1440" height="1320" loading="lazy"
+            alt="The Add a model dialog on its Hugging Face tab, after a search for qwen3 32b. The repository unsloth/Qwen3-32B-GGUF lists 26 quantizations; Q3_K_M, Q3_K_XL and IQ4_XS fit on the GPU, with IQ4_XS marked best fit, while IQ4_NL and Q4_0 would run 99% on the GPU. A note explains the estimate: about 23.1 GB for weights and context cache against the GPU&rsquo;s 24 GB, for a 64K-token context. A button downloads 16.5 GB." decoding="async"/>
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
+      </a>
+        <figcaption><span>Hugging Face, checked against your GPU</span><span>Best fit marked</span></figcaption>
+      </figure>
+      <dl class="news">
+        <div><dt>Hugging Face search</dt><dd>Lists every quantization of a GGUF repository with its size, says whether it fits wholly on your GPU, partly or not at all, and marks the best fit. Only your search words go to huggingface.co.</dd></div>
+        <div><dt>Avalon<span class="label">a second engine</span></dt><dd>Runs Qwen3.8-Flash-Next, a 107B mixture-of-experts model, with its experts in RAM and the busiest on the GPU. It shows up with your other models, loads in about 20 seconds, and takes the GPU in turns with the main engine.</dd></div>
+        <div><dt>One address for every model</dt><dd>An OpenAI-compatible endpoint that sends each request to the engine that runs its model, and hands the GPU over on the way when it needs to.</dd></div>
+        <div><dt>Embeddings on the CPU</dt><dd>A second, GPU-less llama.cpp instance keeps an embedding model loaded for apps like AZYL.memory, so a search never waits for a model swap. About 8&nbsp;ms per query.</dd></div>
+        <div><dt>Speculative decoding</dt><dd>Models with a built-in MTP layer get a draft-length setting: on a 27B model, about 36% faster prose and 66% faster code on the same card.</dd></div>
+        <div><dt>Vulkan or ROCm</dt><dd>Pick the GPU backend the engine uses, from the same engine settings page.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── UNDER THE HOOD ── -->
+  <section id="trust" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">Under the hood</p>
+      <div>
+        <h2 class="h2">Written in Rust. <em>Small, quiet, and in charge of its engine.</em></h2>
+        <p class="intro">A front-end that supervises a GPU server has to be the steady part. AZYL.inference is
+          one small native binary that starts in milliseconds, holds no runtime, and cleans up after itself.</p>
+      </div>
+    </div>
+
+    <div class="otiles">
+      <div class="otile"><span class="label">Binary</span><h3>One 7 MB file</h3><p>An async Rust server with the web app built in. Installed as a systemd user service, opened as its own window.</p></div>
+      <div class="otile"><span class="label">Supervision</span><h3>It owns the engine</h3><p>The engine runs in its own process group, restarts after a crash, and stops with the app, even if the app is killed outright.</p></div>
+      <div class="otile"><span class="label">Installs</span><h3>Verified downloads</h3><p>The engine comes from its GitHub release, is checked against the published SHA-256, and is swapped in only once it&rsquo;s whole.</p></div>
+      <div class="otile"><span class="label">Privacy</span><h3>Local by default</h3><p>The app and the engine listen on this computer only, and nothing calls out to the cloud. Your prompts stay on your GPU.</p></div>
+      <div class="otile"><span class="label">Remote</span><h3>Your tailnet, your login</h3><p>Remote access goes through <code>tailscale serve</code>, and every request must carry an allowed Tailscale identity.</p></div>
+      <div class="otile"><span class="label">Web app</span><h3>Hardened by default</h3><p>A DNS-rebinding guard, a custom header on every change and a strict content policy, so a web page can&rsquo;t drive your models.</p></div>
+    </div>
+    <p class="fine">Measured on the machine in the screenshot: a 27B model (Q4_K_M) loads in about 12 seconds and
+      generates around 37 tokens per second on a Radeon RX 7900 XTX; importing its 17 GB file from LM Studio takes
+      under a minute.</p>
+  </section>
+
+  <!-- ── WORKS WITH ── -->
+  <section id="works" class="works reveal">
+    <span class="label">Works with</span>
+    <div class="marquee">
+      <ul class="track">
+        <li>llama.cpp</li><li>Avalon · 107B MoE</li><li>LM Studio models</li><li>GGUF files</li><li>Hugging Face</li>
+        <li>AMD ROCm</li><li>Vulkan</li><li>NVIDIA CUDA</li><li>OpenAI-compatible apps</li><li>AZYL.agents</li><li>AZYL.memory</li>
+        <li>Tailscale</li><li>Android app</li><li>Linux · systemd</li><li>Qwen · Gemma · Llama</li>
+      </ul>
+      <ul class="track copy" aria-hidden="true">
+        <li>llama.cpp</li><li>Avalon · 107B MoE</li><li>LM Studio models</li><li>GGUF files</li><li>Hugging Face</li>
+        <li>AMD ROCm</li><li>Vulkan</li><li>NVIDIA CUDA</li><li>OpenAI-compatible apps</li><li>AZYL.agents</li><li>AZYL.memory</li>
+        <li>Tailscale</li><li>Android app</li><li>Linux · systemd</li><li>Qwen · Gemma · Llama</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── CLOSING ── -->
+  <section class="closing reveal">
+    <svg class="mark-echo" viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="6.500"/></svg>
+    <h2 class="h2">Your models, your hardware, <em>no terminal required.</em></h2>
+    <p class="lead">AZYL.inference is free for personal and other noncommercial use. Download it for Linux, with the Android app
+      alongside; for commercial use, get in touch.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/planetwally/azyl.inference/releases/latest">Download for Linux <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn secondary" href="mailto:wally@azyl.ai?subject=AZYL.inference%20commercial%20license">Commercial license</a>
+    </div>
+    <p class="fine shots-note reqs">Linux on x86_64, glibc 2.39 or newer (Fedora 40+, Ubuntu 24.04+, Debian 13+) · Android 11+ ·
+      <a href="https://github.com/planetwally/azyl.inference/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a></p>
+    <p class="fine shots-note">The download is version 1.0.0; the features under &ldquo;New in 1.1&rdquo; come with the next release.</p>
+    <p class="fine shots-note">The screenshots show AZYL.inference running on a Radeon RX 7900 XTX; the status page uses demo model names, and the sketches above are illustrative.</p>
+  </section>
+
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+        <p>Safe harbor for AI risk.</p>
+      </div>
+      <nav aria-label="Products">
+        <p class="label">Products</p>
+        <ul>
+        <li><a href="../../products/agents/">AZYL.agents</a></li>
+        <li><a href="../../products/memory/">AZYL.memory</a></li>
+        <li><a href="../../products/inference/">AZYL.inference</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="label">Company</p>
+        <ul>
+          <li><a href="../../#founder">Founder</a></li>
+          <li><a href="https://www.linkedin.com/in/planetwally" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          <li><a href="mailto:wally@azyl.ai" data-contact>Get in touch</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base"><span>© 2026 AZYL<span data-tld>.ai</span></span></div>
+  </div>
+</footer>
+</body>
+</html>
