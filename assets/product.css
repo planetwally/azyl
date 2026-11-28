@@ -21,12 +21,13 @@
 .product-hero { min-height: min(100vh, 830px); min-height: min(100svh, 830px); gap: 32px; padding-top: 116px; padding-bottom: 44px; }
 @media (max-width: 640px) { .product-hero { min-height: 100svh; } }
 /* The project marks: the harbor arc and lime point, one derivative each. Agents, a crew taking turns;
-   memory, a fact pointing back to its source; inference, tokens streaming from the point. */
-.mark .lg-arc, .mark .lg-line, .mark .lg-outline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+   memory, records settling in layers; inference, tokens streaming from the point. */
+.mark .lg-arc, .mark .lg-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .mark .lg-arc { stroke: var(--silver); stroke-width: 2.5; }
-.mark .lg-line.bright { stroke: #9A958B; stroke-width: 1.7; }
-.mark .lg-outline { stroke: var(--silver); stroke-width: 1.8; }
-.mark circle.lg-outline { fill: var(--bg); }
+.mark .lg-line { stroke-width: 1.7; }
+.mark .lg-line.bright { stroke: #9A958B; }
+.mark .lg-line.mid { stroke: #716D65; }
+.mark .lg-line.faint { stroke: #4A4741; }
 .mark .lg-ink { fill: var(--silver); }
 .mark .lg-dot { fill: var(--lime); filter: drop-shadow(0 0 5px rgba(var(--lime-rgb), 0.5)); }
 .mark .lg-lime { fill: var(--lime); }
@@ -38,14 +39,12 @@
 @keyframes lg-pop { from { opacity: 0; transform: scale(0); } to { opacity: var(--o, 1); transform: scale(1); } }
 /* afterwards, one quiet motion each */
 .mark .lg-turn { opacity: 0; animation: lg-turn var(--cycle, 4s) ease-in-out calc(2.2s + var(--t, 0s)) infinite; }
-.mark .lg-travel { opacity: 0; animation: lg-travel 4s cubic-bezier(0.45, 0, 0.35, 1) 2.2s infinite; }
-.mark .lg-arrive { opacity: 0; animation: lg-arrive 4s ease 2.2s infinite; }
+.mark .lg-write { fill: none; stroke: var(--lime); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 0.16 2; stroke-dashoffset: 0.17; opacity: 0; animation: lg-write 4.4s cubic-bezier(0.45, 0, 0.35, 1) 2.4s infinite; }
 .mark .lg-type { animation: lg-type 3.6s ease calc(2.4s + var(--t, 0s)) infinite; }
 @keyframes lg-turn { 0% { opacity: 0; } 7% { opacity: 1; } 18% { opacity: 1; } 30%, 100% { opacity: 0; } }
-@keyframes lg-travel { 0% { transform: none; opacity: 0; } 8% { opacity: 1; } 34% { opacity: 1; } 40%, 100% { transform: translateX(var(--dx)); opacity: 0; } }
-@keyframes lg-arrive { 0%, 34% { opacity: 0; } 42% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes lg-write { 0% { stroke-dashoffset: 0.16; opacity: 0; } 8% { opacity: 0.9; } 38% { opacity: 0.9; } 46%, 100% { stroke-dashoffset: -1; opacity: 0; } }
 @keyframes lg-type { 0%, 62% { opacity: 1; } 70%, 76% { opacity: 0; } 84%, 100% { opacity: 1; } }
-.still .mark .lg-turn, .still .mark .lg-travel, .still .mark .lg-arrive, .still .mark .lg-type { animation-play-state: paused; }
+.still .mark .lg-turn, .still .mark .lg-write, .still .mark .lg-type { animation-play-state: paused; }
 .vt-in .mark .lg-draw, .vt-in .mark .lg-pop { animation-duration: 1ms; animation-delay: 0s; }
 .lede { max-width: 660px; font-size: var(--t-lg); line-height: 1.7; color: var(--silver); }
 .lede em { font-style: normal; color: var(--ghost); font-weight: 400; }
