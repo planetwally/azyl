@@ -77,7 +77,7 @@
     sheet.id = "menu";
     sheet.setAttribute("aria-label", "Menu");
     sheet.innerHTML = '<div class="sheet-head"><button type="button" class="close" aria-label="Close menu" data-close>' + CROSS + "</button></div>" +
-      '<p class="label">Products</p><ul class="sheet-products"></ul><ul class="sheet-main"></ul>';
+      '<p class="label">Projects</p><ul class="sheet-products"></ul><ul class="sheet-main"></ul>';
     $(".sheet-head", sheet).insertBefore(brand.cloneNode(true), $(".close", sheet));
 
     function add(list, link) {
