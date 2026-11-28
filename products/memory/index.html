@@ -12,7 +12,7 @@
 <meta property="og:title" content="AZYL.memory — Memory you can audit."/>
 <meta property="og:description" content="AZYL.memory gives AI agents long-term memory with a chain of custody: every fact points back to the words it came from, and its trust is earned from the source. Local-first: one Rust binary, one SQLite file."/>
 <meta property="og:url" content="https://azyl.ai/products/memory/"/>
-<meta property="og:image" content="https://azyl.ai/img/og-memory.png"/>
+<meta property="og:image" content="https://azyl.ai/img/og-memory.png?v=2"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="AZYL.memory — Memory you can audit."/>
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../../assets/azyl.css"/>
 <link rel="stylesheet" href="../../assets/bar.css"/>
 <link rel="stylesheet" href="../../assets/panels.css"/>
-<link rel="stylesheet" href="../../assets/product.css"/>
+<link rel="stylesheet" href="../../assets/product.css?v=2"/>
 <script>
   (function (d) {
     d.classList.add("js");
@@ -70,10 +70,13 @@
 <section class="hero product-hero">
   <div class="logo">
     <svg class="mark" viewBox="0 0 120 92" width="120" height="92" aria-hidden="true"><path class="ring a" d="M10,70 A56,56 0 0,1 110,70"/><path class="ring b" d="M10,70 A56,56 0 0,1 110,70"/><path class="ring c" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r1" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r2" d="M10,70 A56,56 0 0,1 110,70"/><path class="ripple r3" d="M10,70 A56,56 0 0,1 110,70"/>
-        <path class="arc" d="M10,70 A56,56 0 0,1 110,70" fill="none" stroke="#D6D2CA" stroke-width="2.5" stroke-linecap="round"/>
-        <path class="keep-line l1" d="M34,80 H86" fill="none" stroke="#4A4741" stroke-width="2" stroke-linecap="round"/>
-        <path class="keep-line l2" d="M44,88 H76" fill="none" stroke="#4A4741" stroke-width="2" stroke-linecap="round"/>
-        <circle class="dot" cx="60" cy="70" r="5.5" fill="#DCFF2E"/>
+        <path class="lg-arc lg-draw" pathLength="1" d="M10,70 A56,56 0 0,1 110,70"/>
+        <circle class="lg-outline lg-pop" style="--d:1.3s" cx="40" cy="72" r="5.2"/>
+        <path class="lg-line bright lg-draw" pathLength="1" style="--d:0.9s" d="M72,72 H47"/>
+        <path class="lg-line bright lg-draw" pathLength="1" style="--d:1.2s" d="M51.5,67.8 L47.2,72 L51.5,76.2"/>
+        <circle class="lg-lime lg-travel" style="--dx:-33px" cx="73" cy="72" r="2"/>
+        <circle class="lg-lime lg-arrive" cx="40" cy="72" r="2.2"/>
+        <circle class="lg-dot lg-pop" style="--d:0.7s" cx="79" cy="72" r="5.5"/>
     </svg>
     <h1 class="wordmark rise d1" aria-label="AZYL.memory"><span class="wordmark-azyl">AZYL</span><span class="wordmark-ai">.memory</span></h1>
     <p class="tagline rise d2" data-taglines='["Memory you can audit.", "Every fact knows its source.", "Local-first. Cache-native."]'><span class="tagline-line">Memory you can audit.</span></p>

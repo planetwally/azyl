@@ -26,13 +26,38 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* ── HERO ── */
 .product-hero { min-height: min(100vh, 830px); min-height: min(100svh, 830px); gap: 32px; padding-top: 116px; padding-bottom: 44px; }
 @media (max-width: 640px) { .product-hero { min-height: 100svh; } }
-.mark .crew { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: crew 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards; }
-.mark .crew.c2 { animation-delay: 0.9s; }
-.mark .crew.c3 { animation-delay: 1s; }
-@keyframes crew { to { opacity: 1; transform: scale(1); } }
-.mark .keep-line { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.8s var(--ease) 0.85s forwards; }
-.mark .keep-line.l2 { animation-delay: 1s; }
-.vt-in .mark .crew, .vt-in .mark .keep-line { animation-duration: 1ms; animation-delay: 0s; }
+/* The project marks: the harbor arc and lime point, one derivative each. Agents, a crew taking turns;
+   memory, a fact pointing back to its source; inference, the point built out of pixels. */
+.mark .lg-arc, .mark .lg-line, .mark .lg-outline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mark .lg-arc { stroke: var(--silver); stroke-width: 2.5; }
+.mark .lg-line.bright { stroke: #9A958B; stroke-width: 1.7; }
+.mark .lg-outline { stroke: var(--silver); stroke-width: 1.8; }
+.mark circle.lg-outline { fill: var(--bg); }
+.mark .lg-ink { fill: var(--silver); }
+.mark .lg-dot { fill: var(--lime); filter: drop-shadow(0 0 5px rgba(var(--lime-rgb), 0.5)); }
+.mark .lg-lime { fill: var(--lime); }
+.mark .lg-hi { fill: #F4FFC2; }
+.mark .lg-shade { fill: #AFCB22; }
+.mark .lg-glow { filter: drop-shadow(0 0 5px rgba(var(--lime-rgb), 0.4)); }
+/* entrance: the arc draws, then the rest arrives (--d is each piece's own delay) */
+.mark .lg-draw { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; animation: lg-draw 0.75s cubic-bezier(0.65, 0, 0.2, 1) var(--d, 0.1s) forwards; }
+.mark .lg-arc.lg-draw { animation-duration: 1.1s; }
+.mark .lg-pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: lg-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0.7s) forwards; }
+.mark .lg-gather { opacity: 0; animation: lg-gather 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.8s) forwards; }
+@keyframes lg-draw { to { stroke-dashoffset: 0; } }
+@keyframes lg-pop { from { opacity: 0; transform: scale(0); } to { opacity: var(--o, 1); transform: scale(1); } }
+@keyframes lg-gather { from { opacity: 0; transform: translateX(var(--from, 12px)); } to { opacity: var(--o, 1); transform: none; } }
+/* afterwards, one quiet motion each */
+.mark .lg-turn { opacity: 0; animation: lg-turn var(--cycle, 4s) ease-in-out calc(2.2s + var(--t, 0s)) infinite; }
+.mark .lg-travel { opacity: 0; animation: lg-travel 4s cubic-bezier(0.45, 0, 0.35, 1) 2.2s infinite; }
+.mark .lg-arrive { opacity: 0; animation: lg-arrive 4s ease 2.2s infinite; }
+.mark .lg-drift { animation: lg-drift 2.8s ease-in-out calc(2.2s + var(--t, 0s)) infinite; }
+@keyframes lg-turn { 0% { opacity: 0; } 7% { opacity: 1; } 18% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes lg-travel { 0% { transform: none; opacity: 0; } 8% { opacity: 1; } 34% { opacity: 1; } 40%, 100% { transform: translateX(var(--dx)); opacity: 0; } }
+@keyframes lg-arrive { 0%, 34% { opacity: 0; } 42% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes lg-drift { 0%, 100% { transform: none; opacity: 1; } 45% { transform: translateX(-3.4px); opacity: 0.35; } 70% { transform: translateX(1.6px); opacity: 1; } }
+.still .mark .lg-turn, .still .mark .lg-travel, .still .mark .lg-arrive, .still .mark .lg-drift { animation-play-state: paused; }
+.vt-in .mark .lg-draw, .vt-in .mark .lg-pop, .vt-in .mark .lg-gather { animation-duration: 1ms; animation-delay: 0s; }
 .lede { max-width: 660px; font-size: var(--t-lg); line-height: 1.7; color: var(--silver); }
 .lede em { font-style: normal; color: var(--ghost); font-weight: 400; }
 .built { margin-top: -10px; font-family: var(--mono); font-size: var(--t-xs); line-height: 1.8; letter-spacing: 0.12em; text-transform: uppercase; color: var(--subtle); }
@@ -270,8 +295,6 @@ html:not(.js) .mr-line { opacity: 1; transform: none; }
 .mood .pix { width: 100%; max-width: 92px; height: auto; }
 .mood .mono { text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); }
 .mood.lit .mono { color: var(--lime); }
-.logo-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s steps(1) 2.6s infinite; }
-@keyframes blink { 0%, 94%, 100% { transform: none; } 96% { transform: scaleY(0.2); } }
 
 /* ── CASE IN POINT (memory): a lit edge, like the dot ── */
 .case { max-width: 780px; margin-top: 44px; padding: 30px 34px 30px; }
@@ -413,7 +436,7 @@ html:not(.js) .mr-line { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .tilt > * { transform: none; }
   .mr-line, .mr-line.pass { opacity: 1; transform: none; animation: none !important; }
-  .b-yes, .meter .bar i, .imp-bar i, .ld.go .d, .logo-eyes { animation: none !important; }
+  .b-yes, .meter .bar i, .imp-bar i, .ld.go .d { animation: none !important; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .track { flex-wrap: wrap; flex-shrink: 1; justify-content: center; animation: none !important; }
   .track.copy { display: none; }
