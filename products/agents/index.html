@@ -82,7 +82,7 @@
   </div>
   <p class="lede rise d3">Run Claude, Grok, Hermes and your local models as one team: in shared rooms, on one task
       board, under one org chart. Every tool call is on the record, and <em>every risky action waits for you.</em></p>
-  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one self-hosted 18&nbsp;MB binary · your keys stay with you</span></p>
+  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one self-hosted 20&nbsp;MB binary · your keys stay with you</span></p>
   <a class="cue" href="#tour">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
 </section>
 
@@ -91,11 +91,11 @@
 
   <div class="tilt">
   <figure class="shot hero-shot">
-    <a class="zoom" href="img/room.webp" data-zoom data-focus="0.47,0.3">
+    <a class="zoom" href="img/room.webp?v=3" data-zoom data-focus="0.47,0.3">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/room-crop.webp" width="1520" height="1400"/>
-          <img src="img/room.webp" width="2880" height="1800"
-        alt="An AZYL.agents room called Release 2.4 readiness. Wally asks whether 2.4 can ship tonight. Vesper reports build-01&rsquo;s disk at 91 percent, files it as a fact and opens a ticket to delete old releases for Wally&rsquo;s go-ahead. Nova raises two risks and gives Vesper a task. Each reply shows its model, tokens, writing speed and a memory chip for what long-term memory recalled. The room state panel lists the go / no go meeting with its goals, the open task and a question for Wally, and the fact with its source." decoding="async"/>
+          <source media="(max-width: 640px)" srcset="img/room-crop.webp?v=3" width="1520" height="1400"/>
+          <img src="img/room.webp?v=3" width="2880" height="1800"
+        alt="An AZYL.agents room called Release 2.4 readiness. Wally asks whether 2.4 can ship tonight. Vesper runs a read-only df command, reports build-01&rsquo;s disk at 91 percent, files it as a fact and opens a ticket to delete old releases for Wally&rsquo;s go-ahead. Nova raises two risks and gives Vesper a task. Each reply shows its model, tokens, writing speed and a memory chip for what long-term memory recalled. The room state panel lists the go / no go meeting with its goals, the open task and a question for Wally, and the fact with its source." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
@@ -273,21 +273,21 @@
       <button type="button" role="tab" id="tab-recall" aria-controls="view-recall" aria-selected="false">Memory recall</button>
     </div>
     <figure class="shot" role="tabpanel" id="view-home" aria-labelledby="tab-home">
-        <a class="zoom" href="img/home.webp" data-zoom data-focus="0.42,0.55">
+        <a class="zoom" href="img/home.webp?v=3" data-zoom data-focus="0.40,0.62">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/home-crop.webp" width="1284" height="730"/>
-          <img src="img/home.webp" width="2880" height="1800" loading="lazy"
-            alt="The AZYL.agents Home page: &ldquo;Good afternoon, Wally. A few things are waiting.&rdquo; Tiles show one thing that needs you, nobody working, four of four agents online, one open ticket and 9.1K tokens today. Below, Atlas&rsquo;s question &ldquo;OK to freeze merges from 21:30?&rdquo; with buttons to answer in the room, mark it done or move it to the board; recent conversations; today&rsquo;s 2.4 go / no go meeting; the board; and the four agents." decoding="async"/>
+          <source media="(max-width: 640px)" srcset="img/home-crop.webp?v=3" width="1100" height="700"/>
+          <img src="img/home.webp?v=3" width="2880" height="1800" loading="lazy"
+            alt="The AZYL.agents Home page: &ldquo;Good afternoon, Wally. A few things are waiting.&rdquo; Tiles show one thing that needs you, nobody working, four of four agents online, four open tickets and 6.8K tokens today. Below, Atlas&rsquo;s question &ldquo;OK to freeze merges from 21:30?&rdquo; with buttons to answer in the room, mark it done or move it to the board; recent conversations; today&rsquo;s 2.4 go / no go meeting; and the board, with one ticket in progress and one in review." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
         <figcaption><span>Home: today at a glance</span><span>What needs you comes first</span></figcaption>
       </figure>
     <figure class="shot upright" role="tabpanel" id="view-recall" aria-labelledby="tab-recall">
-        <a class="zoom" href="img/recall.webp" data-zoom data-focus="0.5,0.2">
+        <a class="zoom" href="img/recall.webp?v=3" data-zoom data-focus="0.5,0.2">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/recall-crop.webp" width="1120" height="1150"/>
-          <img src="img/recall.webp" width="1120" height="1720" loading="lazy"
+          <source media="(max-width: 640px)" srcset="img/recall-crop.webp?v=3" width="1120" height="1150"/>
+          <img src="img/recall.webp?v=3" width="1160" height="1752" loading="lazy"
             alt="The memory dialog for one of Vesper&rsquo;s replies: 19 items recalled in 1.2 milliseconds for the question &ldquo;When does the db-01 backup run now, and did last night&rsquo;s finish?&rdquo; Known claims are listed with their trust tier, such as user-stated &ldquo;The nightly backup on db-01 runs at 03:30&rdquo; and tool-checked &ldquo;build-01 /srv is 91% used&rdquo;, followed by the tool output records they came from." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>

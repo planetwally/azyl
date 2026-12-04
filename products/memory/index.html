@@ -84,7 +84,7 @@
   </div>
   <p class="lede rise d3">Long-term memory for AI agents, with a chain of custody. Every fact points back to
       the words it came from, and its trust is <em>earned from the source</em>, never claimed by the model.</p>
-  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one 7&nbsp;MB binary · SQLite inside · a browser built in</span></p>
+  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one 8&nbsp;MB binary · SQLite inside · a browser built in</span></p>
   <a class="cue" href="#why">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
 </section>
 
@@ -93,11 +93,11 @@
 
   <div class="tilt">
   <figure class="shot hero-shot">
-    <a class="zoom" href="img/graph.webp" data-zoom data-focus="0.62,0.45">
+    <a class="zoom" href="img/graph.webp?v=3" data-zoom data-focus="0.62,0.45">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/graph-crop.webp" width="1330" height="1120"/>
-          <img src="img/graph.webp" width="2880" height="1800"
-        alt="The Graph page of the AZYL.memory browser: 23 entities and 58 links drawn as a network. Wally, the person, sits at the centre, linked to the agents Atlas, Vesper, Nova and Quill, the servers build-01, staging-02 and db-01, the customers Kestrel Logistics and Orchard Health, and topics such as backup, orders, invoice export, migration 2.4 and release 2.4. The sidebar lists the browser&rsquo;s pages and two scopes, team and room:release-2.4." decoding="async"/>
+          <source media="(max-width: 640px)" srcset="img/graph-crop.webp?v=3" width="1330" height="1220"/>
+          <img src="img/graph.webp?v=3" width="2880" height="1800"
+        alt="The Graph page of the AZYL.memory browser: 23 entities and 44 links drawn as a network. Wally, the person, sits at the centre, linked to the agents Atlas, Vesper, Nova and Quill, the servers build-01, staging-02 and db-01, the customers Kestrel Logistics and Orchard Health, and topics such as backup, invoice export, migration 2.4 and release 2.4. The sidebar lists the browser&rsquo;s pages and its scopes: all scopes, team, room:release-2.4 and two agents." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
@@ -254,32 +254,32 @@ From earlier conversations and records:
       <button type="button" role="tab" id="tab-entity" aria-controls="view-entity" aria-selected="false">Graph</button>
     </div>
     <figure class="shot" role="tabpanel" id="view-claim" aria-labelledby="tab-claim">
-        <a class="zoom" href="img/claim.webp" data-zoom data-focus="0.8,0.25">
+        <a class="zoom" href="img/claim.webp?v=3" data-zoom data-focus="0.8,0.25">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/claim-crop.webp" width="1156" height="1040"/>
-          <img src="img/claim.webp" width="2880" height="1800" loading="lazy"
-            alt="A claim open in the AZYL.memory browser: &ldquo;The nightly backup on db-01 runs at 03:30.&rdquo; It is marked user-stated because its quote was found word for word in Wally&rsquo;s message &ldquo;Move the backups to 03:30, the GPU jobs need 02:00 now&rdquo;, with 03:30 highlighted. Below, the value over time: 02:00 from October 15 to 28, then 03:30 until now, followed by the scope, validity and audit trail, and buttons to pin it to the core block or retract it." decoding="async"/>
+          <source media="(max-width: 640px)" srcset="img/claim-crop.webp?v=3" width="1156" height="1040"/>
+          <img src="img/claim.webp?v=3" width="2880" height="1800" loading="lazy"
+            alt="A claim open in the AZYL.memory browser: &ldquo;The nightly backup on db-01 runs at 03:30.&rdquo; It is marked user-stated because its quote was found word for word in Wally&rsquo;s message &ldquo;Move the backups to 03:30, the GPU jobs need 02:00 now&rdquo;, with 03:30 highlighted. Below, the value over time: 02:00 from October 29 to November 18, then 03:30 until now, followed by the scope, validity and audit trail, and buttons to unpin it from the core block, open its timeline or retract it." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
         <figcaption><span>A claim, its source and its history</span><span>Quote checked</span></figcaption>
       </figure>
     <figure class="shot" role="tabpanel" id="view-overview" aria-labelledby="tab-overview">
-        <a class="zoom" href="img/overview.webp" data-zoom data-focus="0.42,0.62">
+        <a class="zoom" href="img/overview.webp?v=3" data-zoom data-focus="0.42,0.62">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/overview-crop.webp" width="1260" height="712"/>
-          <img src="img/overview.webp" width="2880" height="1800" loading="lazy"
-            alt="The Overview page of the AZYL.memory browser, headed &ldquo;What your agents remember, and where it came from.&rdquo; Tiles show 19 known claims, 37 records, 2 waiting for review, 23 entities and 37 records to consolidate. A trust bar splits the claims into user-stated, tool-checked, agent-reported and inferred, above a 30-day activity chart, the most-mentioned entities and a feed of recent changes." decoding="async"/>
+          <source media="(max-width: 640px)" srcset="img/overview-crop.webp?v=3" width="1090" height="660"/>
+          <img src="img/overview.webp?v=3" width="2880" height="1800" loading="lazy"
+            alt="The Overview page of the AZYL.memory browser, headed &ldquo;What your agents remember, and where it came from.&rdquo; Tiles show 24 known claims, 40 records, 2 waiting for review, 23 entities and 40 records to consolidate. A trust bar splits the claims into user-stated, tool-checked, agent-reported and inferred, beside a card for what needs your eye, above a 30-day activity chart and a feed of recent changes." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
         <figcaption><span>Overview: what is in the file</span><span>By trust tier</span></figcaption>
       </figure>
     <figure class="shot" role="tabpanel" id="view-review" aria-labelledby="tab-review">
-        <a class="zoom" href="img/review.webp" data-zoom data-focus="0.55,0.32">
+        <a class="zoom" href="img/review.webp?v=3" data-zoom data-focus="0.55,0.32">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/review-crop.webp" width="904" height="772"/>
-          <img src="img/review.webp" width="2880" height="1800" loading="lazy"
+          <source media="(max-width: 640px)" srcset="img/review-crop.webp?v=3" width="1400" height="880"/>
+          <img src="img/review.webp?v=3" width="2880" height="1800" loading="lazy"
             alt="The Review page: &ldquo;The model proposes. You decide.&rdquo; A conflict about build-01 disk use sets a tool-checked claim by Vesper, 91 percent used, against a pending agent-reported claim by Nova, about 85 percent used, each with a link to its evidence and a Keep this one button." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
@@ -287,11 +287,11 @@ From earlier conversations and records:
         <figcaption><span>Review: a guess against a measurement</span><span>You decide</span></figcaption>
       </figure>
     <figure class="shot" role="tabpanel" id="view-entity" aria-labelledby="tab-entity">
-        <a class="zoom" href="img/graph-entity.webp" data-zoom data-focus="0.75,0.35">
+        <a class="zoom" href="img/graph-entity.webp?v=3" data-zoom data-focus="0.75,0.35">
         <picture>
-          <source media="(max-width: 640px)" srcset="img/graph-entity-crop.webp" width="1290" height="1370"/>
-          <img src="img/graph-entity.webp" width="2880" height="1800" loading="lazy"
-            alt="The Graph page with build-01 selected: its links to staging-02, Nova, Atlas and Vesper are lit and the rest of the graph is dimmed. A card shows build-01 as a thing with 10 mentions and its current facts, 91 percent and 88 percent of /srv used, with buttons to open it or list its records." decoding="async"/>
+          <source media="(max-width: 640px)" srcset="img/graph-entity-crop.webp?v=3" width="1290" height="1370"/>
+          <img src="img/graph-entity.webp?v=3" width="2880" height="1800" loading="lazy"
+            alt="The Graph page with build-01 selected: its links to Vesper, Atlas, Nova, staging-02, db-01 and the rest are lit and the other nodes are dimmed. A card shows build-01 as a thing with 13 mentions and its current facts, that it keeps its release images under /srv/releases and that /srv is 91 percent used, with buttons to open it or list its records." decoding="async"/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
