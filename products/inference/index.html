@@ -88,10 +88,10 @@
     <h1 class="wordmark rise d1" aria-label="AZYL.inference"><span class="wordmark-azyl">AZYL</span><span class="wordmark-ai">.inference</span></h1>
     <p class="tagline rise d2" data-taglines='["Your models, on your hardware.", "Loaded when needed. Gone when not.", "Local inference, no terminal."]'><span class="tagline-line">Your models, on your hardware.</span></p>
   </div>
-  <p class="lede rise d3">Run local models on your own GPU without the command line. AZYL.inference installs and runs
-      a llama.cpp-based engine for you, loads models when they&rsquo;re asked for and lets them go when they&rsquo;re not, and puts every
-      setting that matters on one page, <em>with a friendly face on whatever is running.</em></p>
-  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one 13&nbsp;MB binary · llama.cpp-based engine underneath · nothing leaves your machine</span></p>
+  <p class="lede rise d3">Run local models on your own GPU without the command line. AZYL.inference sets up
+      llama.cpp for you, with other engines as optional add-ons, loads models when they&rsquo;re asked for and lets them go when
+      they&rsquo;re not, and puts every setting that matters on one page, <em>with a friendly face on whatever is running.</em></p>
+  <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>one 14&nbsp;MB binary · llama.cpp by default, other engines optional · nothing leaves your machine</span></p>
   <a class="cue" href="#tour">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
 </section>
 
@@ -134,8 +134,8 @@
       <p class="label eyebrow">What it does</p>
       <div>
         <h2 class="h2">Your GPU, <em>run like a small server.</em></h2>
-        <p class="intro">A llama.cpp-based engine does the inference. AZYL.inference does everything around it: installing it,
-          keeping it running, deciding what&rsquo;s in memory, and showing you, at a glance, what it&rsquo;s doing.</p>
+        <p class="intro">llama.cpp does the inference, and any engine you add beside it. AZYL.inference does everything around
+          them: installing them, keeping them running, deciding what&rsquo;s in memory, and showing you, at a glance, what they&rsquo;re doing.</p>
       </div>
     </div>
 
@@ -157,8 +157,8 @@
         <div class="tile-text">
           <span class="label">01 · The engine</span>
           <h3>llama.cpp, without the terminal</h3>
-          <p>One click installs the llama.cpp-based engine from its official release, with the ROCm libraries for AMD cards, into your home
-            folder. AZYL starts it, stops it, updates it and brings it back after a crash. Its log is one click away.</p>
+          <p>On a new computer one click sets up llama.cpp from its official release for your card, into your home folder, with
+            no admin password. AZYL starts it, stops it, updates it and brings it back after a crash. Its log is one click away.</p>
         </div>
       </article>
 
@@ -264,6 +264,30 @@
     </div>
   </section>
 
+  <!-- ── MISSION CONTROL ── -->
+  <section id="mission" class="section reveal">
+    <div class="head">
+      <p class="label eyebrow">Mission control</p>
+      <div>
+        <h2 class="h2">Watch your models <em>at work.</em></h2>
+        <p class="intro">A live map of your apps, AZYL.inference, its engines and their models: which are in memory, who is asking
+          each one, and how fast it is writing. Under it, requests, tokens, model loads and your GPU over a day, a week or a
+          month, all from this computer&rsquo;s own log, which never holds a prompt or a reply.</p>
+      </div>
+    </div>
+    <figure class="shot mission-shot" style="margin-top: clamp(32px, 4vw, 52px)">
+      <a class="zoom" href="img/mission-control.webp?v=1" data-zoom data-focus="0.6,0.35">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/mission-control-crop.webp?v=1" width="1080" height="389"/>
+          <img src="img/mission-control.webp?v=1" width="2880" height="1800" loading="lazy"
+            alt="Mission control in AZYL.inference. Figures across the top: two engines, one model in memory, two requests working, 79 tokens a second, and GPU memory. Below, a live map: AZYL.agents and Codex CLI are lit and joined through AZYL.inference to llama.cpp and the model vesper, which is writing two replies at 79 tokens a second; two more llama.cpp models and Strata with two models sit asleep. An activity list follows." decoding="async"/>
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
+      </a>
+      <figcaption><span>Mission control: two apps, one model writing for both</span><span>Live: speed, memory, who is asking</span></figcaption>
+    </figure>
+  </section>
+
   <!-- ── NEW SINCE 1.0 ── -->
   <section id="new" class="section reveal">
     <div class="head">
@@ -288,15 +312,17 @@
         <figcaption><span>Hugging Face, checked against your GPU</span><span>Best fit marked</span></figcaption>
       </figure>
       <dl class="news">
-        <div><dt>Hugging Face search</dt><dd>Lists every quantization of a GGUF repository with its size, says whether it fits wholly on your GPU, partly or not at all, and marks the best fit. Only your search words go to huggingface.co.</dd></div>
+        <div><dt>Hugging Face search</dt><dd>Lists every quantization of a GGUF repository with its size, says whether it fits wholly on your GPU, partly or not at all, and marks the best fit. The download goes straight into llama.cpp&rsquo;s folder, checked and resumable. A GGUF you already have is linked in, not copied. Only your search words go to huggingface.co.</dd></div>
+        <div><dt>Choose your engines</dt><dd>llama.cpp is the default and always set up. Strata, Maya and Avalon are optional: pick them on first start or add them later, and switch one off whenever you like.</dd></div>
+        <div><dt>Mission control</dt><dd>A live map of apps, engines and models with each model&rsquo;s writing speed, and requests, tokens, model loads and the GPU over time.</dd></div>
         <div><dt>Every engine, one place<span class="label">Maya · Avalon · Strata</span></dt><dd>It manages other engines from inside the app too. Maya, Avalon and Strata run under it, take the GPU in turns, and are started, stopped, set up and updated from the same pages, so you run models across all of them from a single place, behind one address. Each engine has a page of its own for its settings, update and log, and a bar shows where every loaded model sits: on the card, in RAM, or still on the disk.</dd></div>
         <div><dt>Avalon<span class="label">a second engine</span></dt><dd>Runs Qwen3.8-Flash-Next, a 107B mixture-of-experts model, with its experts in RAM and the busiest on the GPU. It shows up with your other models, loads in about 20 seconds, and takes the GPU in turns with the main engine.</dd></div>
         <div><dt>Strata<span class="label">another engine</span></dt><dd>Runs large models such as Qwen4-35B-A3B through Strata&rsquo;s own launcher, with every one of its launch options as a control on the model&rsquo;s page. Add a model it knows, or choose files you already have and it tells you which model they are.</dd></div>
-        <div><dt>Engines, from the app</dt><dd>On a computer with nothing installed, one click sets up Strata or llama.cpp, after showing exactly what it will download, from where, and what it will run. Updating and rolling back happen in the same place.</dd></div>
+        <div><dt>Engines, from the app</dt><dd>llama.cpp, Strata, Maya and Avalon install from the app, each after showing exactly what it will download, from where, and what it will run. Updating happens in the same place.</dd></div>
         <div><dt>One folder for every model</dt><dd>Pick a Models folder and each engine reads from it or downloads into it. Moving the models you already have shows its plan first, copies, checks every file and removes the original last, so a failure never costs you a model.</dd></div>
         <div><dt>Memory, beside the chat</dt><dd>A window onto AZYL.memory with three views: an overview (how far its claims can be trusted, the last 30 days, what is mentioned most, what needs your eye, recent activity), the lists of claims and records with a search, and a graph of who and what turns up together. The chat can remember into it, and you can have it forget.</dd></div>
-        <div><dt>Replies that don&rsquo;t need you to wait</dt><dd>Send a message and walk away. The server writes the reply and keeps it, so a locked phone, a closed tab or a dropped network stops nothing. Open the same chat on your computer or your phone and watch it arrive, or stop it from either one. Recent chats sit in the sidebar, where you can delete them, and every message shows when it was said.</dd></div>
-        <div><dt>Take the files with you</dt><dd>Every code block downloads as a file with a sensible name, in the browser or on your phone, into Downloads or a folder you choose, and a whole reply saves as Markdown.</dd></div>
+        <div><dt>Replies that don&rsquo;t need you to wait</dt><dd>Send a message and walk away. The server writes the reply and keeps it, so a locked phone, a closed tab or a dropped network stops nothing. Open the same chat on your computer or your phone and watch it arrive, or stop it from either one. Recent chats sit in the sidebar, with a button for a new one and a way to delete them, and every message shows its time.</dd></div>
+        <div><dt>Take the files with you</dt><dd>Every code block downloads as a file with a sensible name, in the browser or on your phone, saved where you say, and a whole reply saves as Markdown.</dd></div>
         <div><dt>One address for every model</dt><dd>An OpenAI-compatible endpoint that sends each request to the engine that runs its model, and hands the GPU over on the way when it needs to.</dd></div>
         <div><dt>Embeddings on the CPU</dt><dd>A second, GPU-less llama.cpp instance keeps an embedding model loaded for apps like AZYL.memory, so a search never waits for a model swap. About 8&nbsp;ms per query.</dd></div>
         <div><dt>Speculative decoding</dt><dd>Models with a built-in MTP layer get a draft-length setting: on a 27B model, about 36% faster prose and 66% faster code on the same card.</dd></div>
@@ -317,7 +343,7 @@
     </div>
 
     <div class="otiles">
-      <div class="otile"><span class="label">Binary</span><h3>One 13 MB file</h3><p>An async Rust server with the web app built in. Installed as a systemd user service, opened as its own window.</p></div>
+      <div class="otile"><span class="label">Binary</span><h3>One 14 MB file</h3><p>An async Rust server with the web app built in. Installed as a systemd user service, opened as its own window.</p></div>
       <div class="otile"><span class="label">Supervision</span><h3>It owns the engine</h3><p>The engine runs in its own process group, restarts after a crash, and stops with the app, even if the app is killed outright.</p></div>
       <div class="otile"><span class="label">Installs</span><h3>Verified downloads</h3><p>The engine comes from its GitHub release, is checked against the published SHA-256, and is swapped in only once it&rsquo;s whole.</p></div>
       <div class="otile"><span class="label">Privacy</span><h3>Local by default</h3><p>The app and the engine listen on this computer only, and nothing calls out to the cloud. Your prompts stay on your GPU.</p></div>
@@ -358,7 +384,7 @@
     </div>
     <p class="fine shots-note reqs">Linux on x86_64, glibc 2.39 or newer (Fedora 40+, Ubuntu 24.04+, Debian 13+) · Android 11+ ·
       <a href="https://github.com/planetwally/azyl.inference/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a></p>
-    <p class="fine shots-note">The download is version 1.14.0, with everything under &ldquo;New since 1.0&rdquo;.</p>
+    <p class="fine shots-note">The download is version 1.15.0, with everything under &ldquo;New since 1.0&rdquo;.</p>
     <p class="fine shots-note">The screenshots show AZYL.inference with demo data: the model names and the readings on the engine page are illustrative, and so are the sketches above.</p>
   </section>
 
