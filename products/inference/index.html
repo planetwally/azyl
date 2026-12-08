@@ -314,6 +314,9 @@
       <dl class="news">
         <div><dt>Hugging Face search</dt><dd>Lists every quantization of a GGUF repository with its size, says whether it fits wholly on your GPU, partly or not at all, and marks the best fit. The download goes straight into llama.cpp&rsquo;s folder, checked and resumable. A GGUF you already have is linked in, not copied. Only your search words go to huggingface.co.</dd></div>
         <div><dt>Choose your engines</dt><dd>llama.cpp is the default and always set up. Strata, Maya and Avalon are optional: pick them on first start or add them later, and switch one off whenever you like.</dd></div>
+        <div><dt>Taking turns on the card</dt><dd>A request that would change the model waits for the replies in progress instead of cutting them off. Your chat goes first, a waiting reply says what it waits for, and you can tell it to answer now.</dd></div>
+        <div><dt>Will it fit? Is it slow?</dt><dd>Before you load a llama.cpp model it says whether it fits your card, and the longest context that would. A model writing well below its benchmark is pointed out, with a stuck graphics clock as the reason when that is it.</dd></div>
+        <div><dt>Projects, and second tries</dt><dd>Group chats that share instructions and files. Regenerate a reply or edit a message, and step between the versions: nothing said is lost.</dd></div>
         <div><dt>One page for every model</dt><dd>Whichever engine runs it, a model is set up, benchmarked, renamed and removed the same way, with its settings in the same places.</dd></div>
         <div><dt>Mission control</dt><dd>A live map of apps, engines and models with each model&rsquo;s writing speed, and requests, tokens, model loads and the GPU over time.</dd></div>
         <div><dt>Every engine, one place<span class="label">Maya · Avalon · Strata</span></dt><dd>It manages other engines from inside the app too. Maya, Avalon and Strata run under it, take the GPU in turns, and are started, stopped, set up and updated from the same pages, so you run models across all of them from a single place, behind one address. Each engine has a page of its own for its settings, update and log, and a bar shows where every loaded model sits: on the card, in RAM, or still on the disk.</dd></div>
@@ -385,7 +388,7 @@
     </div>
     <p class="fine shots-note reqs">Linux on x86_64, glibc 2.39 or newer (Fedora 40+, Ubuntu 24.04+, Debian 13+) · Android 11+ ·
       <a href="https://github.com/planetwally/azyl.inference/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a></p>
-    <p class="fine shots-note">The download is version 1.16.0, with everything under &ldquo;New since 1.0&rdquo;.</p>
+    <p class="fine shots-note">The download is version 1.17.0, with everything under &ldquo;New since 1.0&rdquo;.</p>
     <p class="fine shots-note">The screenshots show AZYL.inference with demo data: the model names and the readings on the engine page are illustrative, and so are the sketches above.</p>
   </section>
 
