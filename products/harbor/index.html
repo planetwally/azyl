@@ -74,12 +74,13 @@
         <circle class="lg-dot lg-pop" style="--d:0.7s" cx="60" cy="70" r="5.5"/>
     </svg>
     <h1 class="wordmark rise d1" aria-label="AZYL.harbor"><span class="wordmark-azyl">AZYL</span><span class="wordmark-ai">.harbor</span></h1>
-    <p class="tagline rise d2" data-taglines='["Governed agentic AI, local and remote.", "One download. One password.", "One sidebar. One search."]'><span class="tagline-line">Governed agentic AI, local and remote.</span></p>
+    <p class="tagline rise d2" data-taglines='["Governed agentic AI, local and remote.", "Approved first. Recorded always.", "One download. One password."]'><span class="tagline-line">Governed agentic AI, local and remote.</span></p>
   </div>
-  <p class="lede rise d3">One download for the whole suite: your local models, your agents and what they remember, in one window.
-      AZYL.harbor puts AZYL.inference, AZYL.agents and AZYL.memory behind one sidebar, one search and one password, <em>and each of them still works on its own.</em></p>
+  <p class="lede rise d3">AZYL.harbor governs the three layers of agentic AI: the models, the agents and what they remember. Every risky
+      action waits for your approval, every tool call is on the record and every fact can be traced to its source,
+      <em>whether the model runs on your hardware or on a plan.</em> One download holds the whole suite, behind one password.</p>
   <p class="built rise d4"><b>Written in Rust</b><i> · </i><span>four programs, one download · one password · nothing leaves your machine</span></p>
-  <a class="cue" href="#places">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+  <a class="cue" href="#why">Read on <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
 </section>
 
 <div class="wrap">
@@ -103,37 +104,44 @@
     <div class="head">
       <p class="label eyebrow">The problem</p>
       <div>
-        <h2 class="h2">Three good apps. <em>Three of everything.</em></h2>
-        <p class="intro">Models in one app, agents in another, memory in a third: three sidebars, three searches, three settings
-          pages, and three places to look for the thing that is waiting on you.</p>
-        <p class="intro">AZYL.harbor is the front door to all of them, and one download installs all of them together. One sidebar, one search,
-          one password, and each app&rsquo;s own pages inside it. It is a shell, not a rewrite: every app keeps its own address and its own data,
-          and still runs on its own. Take Harbor away and nothing is lost.</p>
+        <h2 class="h2">Agents that act. <em>Who answers for them?</em></h2>
+        <p class="intro">Agents do not only answer questions. They run commands, change files, browse the web and remember what they learn,
+          on models that run on your own hardware and on models you reach through a plan. Left alone, that leaves no good answer to the
+          questions that matter afterwards: who decided this, which model said it, what was it based on, and why did nothing stop it?</p>
+        <p class="intro">AZYL.harbor is where that is governed. Three layers share one set of rules. AZYL.agents puts every risky action behind
+          your approval and every tool call on the record. AZYL.memory keeps where each fact came from and how far it can be trusted.
+          AZYL.inference runs the models on your own hardware and keeps a log of requests, tokens and model loads, but never a prompt or a
+          reply. A model you reach through a plan works through an agent, under the same approvals and the same record. Harbor is where you
+          see all of it, behind one password.</p>
       </div>
     </div>
   </section>
 
-  <!-- ── ONE WINDOW ── -->
-  <section id="places" class="section reveal">
+  <!-- ── GOVERNANCE ── -->
+  <section id="governance" class="section reveal">
     <div class="head">
-      <p class="label eyebrow">One window</p>
+      <p class="label eyebrow">Governance</p>
       <div>
-        <h2 class="h2">Five places, <em>one sidebar.</em></h2>
-        <p class="intro">Today, Chat, Agents, Local Models and Memory are the same five places wherever you are, with the open place&rsquo;s
-          own lists under them: an agent&rsquo;s rooms and task board, a model&rsquo;s pages, the memory&rsquo;s scopes. The apps&rsquo; own pages sit
-          inside, in their own look, and each stays loaded, so a half-written message or a reply still being written is there when you come back.</p>
+        <h2 class="h2">Approved first, recorded always, <em>traceable after.</em></h2>
+        <p class="intro">The same three questions are answered at every layer: may it do this, what did it do, and where did that come from.
+          Harbor keeps the answers together, so what is waiting on you, from any layer, is on Today and counted in the sidebar.</p>
       </div>
+    </div>
+    <div class="otiles">
+      <div class="otile"><span class="label">Before · AZYL.agents</span><h3>Risky actions wait for you</h3><p>Every action is read, routine or gated, and anything unknown counts as gated. A command that only looks goes ahead; one that changes or deletes waits on the board for your go-ahead.</p></div>
+      <div class="otile"><span class="label">During · Agents and Inference</span><h3>Everything is on the record</h3><p>Every tool call, approval and change in AZYL.agents is one line, chained to the last by its hash, so the log can be checked. AZYL.inference keeps its own log of requests, tokens and model loads, and never a prompt or a reply.</p></div>
+      <div class="otile"><span class="label">After · AZYL.memory</span><h3>Every fact can be traced</h3><p>Each claim points back to the words it came from and who said them, and its trust is earned from the source: stated by you, checked by a tool, reported by an agent, or inferred. The model proposes, you review, and anything can be retracted.</p></div>
     </div>
     <figure class="shot" style="margin-top: clamp(32px, 4vw, 52px)">
       <a class="zoom" href="img/agents-room.webp?v=1" data-zoom data-focus="0.5,0.3">
         <picture>
           <source media="(max-width: 640px)" srcset="img/agents-room-crop.webp?v=1" width="1080" height="760"/>
           <img src="img/agents-room.webp?v=1" width="2880" height="1800" loading="lazy"
-            alt="AZYL.harbor showing AZYL.agents. On the left, the Harbor sidebar: Today, Chat, Agents, Local Models and Memory, then the agents&rsquo; own pages (Overview, Inbox, Task board, Org chart, Mission control, Usage), the four agents Atlas, Vesper, Nova and Quill, and a meeting. In the middle is a room called Release 2.4 readiness, where Nova points out that the rollback has not been exercised and Atlas asks Vesper to clear the build cache; on the right, the room&rsquo;s state: a meeting, two open items and one fact."/>
+            alt="AZYL.harbor showing a room in AZYL.agents called Release 2.4 readiness. Wally asks whether 2.4 can ship tonight. Vesper runs a read-only df command, tagged READ, reports that /srv on build-01 is at 91 percent, files it as a fact and opens ticket T-1 to delete the old release folders, which waits for Wally&rsquo;s go-ahead because it deletes data. Nova raises two risks. On the right, the room&rsquo;s state: a meeting, two open items, a task and a question for Wally, and one fact. On the left, the Harbor sidebar with its five places, the agents&rsquo; own pages and the four agents."/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
-      <figcaption><span>Agents, inside Harbor: the sidebar stays</span><span>Rooms, tickets, approvals</span></figcaption>
+      <figcaption><span>A read-only check runs; the deletion waits for your go-ahead</span><span>Approvals, on the record</span></figcaption>
     </figure>
   </section>
 
@@ -291,6 +299,7 @@
       <figcaption><span>Two apps side by side</span><span>Agents and Local Models</span></figcaption>
     </figure>
       <dl class="news">
+        <div><dt>Five places, one sidebar</dt><dd>Today, Chat, Agents, Local Models and Memory share one sidebar, with the open place&rsquo;s own lists under it. Each app stays loaded once opened, so a half-written message or a reply still being written is there when you come back, and every screen has its own address.</dd></div>
         <div><dt>Today</dt><dd>What is waiting on you across all three apps (approvals, go-aheads, reviews, questions, memory notes), which agents are working, the model that is loaded and how much is remembered, with a quiet line of readings for disk, memory and video memory.</dd></div>
         <div><dt>A strip, only when something is off</dt><dd>A disk nearly full, memory running out, something stopped for lack of memory, video memory full, or a graphics card that is busy but held at a low clock. Each says what and what to do, and can be set aside for a while.</dd></div>
         <div><dt>Notifications</dt><dd>A reply that is ready, a question for you, something to review: when you are looking at another window Harbor tells you, and the window title counts what is waiting. One permission covers every app.</dd></div>
