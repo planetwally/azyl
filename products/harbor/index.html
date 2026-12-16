@@ -244,7 +244,7 @@
     </div>
     <div class="otiles">
       <div class="otile"><span class="label">Install</span><h3>One command</h3><p><code>./install.sh</code> puts the four programs in your home folder and starts them as systemd user services. No root, no containers, no packages to add. <code>--remove</code> takes them away again and keeps your data.</p></div>
-      <div class="otile"><span class="label">Inside</span><h3>Four programs</h3><p>AZYL.harbor 1.2.0, AZYL.inference 1.25.1, AZYL.agents 1.16.0 and AZYL.memory 0.5.2, with the terminal chat <code>azyl</code> and the Android app. Compiled: the download has no source code.</p></div>
+      <div class="otile"><span class="label">Inside</span><h3>Four programs</h3><p>AZYL.harbor 1.3.0, AZYL.inference 1.26.0, AZYL.agents 1.17.0 and AZYL.memory 0.5.2, with the terminal chat <code>azyl</code> and the Android app. Compiled: the download has no source code.</p></div>
       <div class="otile"><span class="label">Password</span><h3>One, asked once</h3><p>It is kept only as a hash, in a file only you can read, and the same file serves Harbor and AZYL.agents. <code>azyl-harbor password</code> changes it from a terminal, and so does Settings.</p></div>
       <div class="otile"><span class="label">Yours</span><h3>On your computer</h3><p>Everything listens on this computer only. Your chats, agents and memories stay in your home folder, and an update or an uninstall leaves them there.</p></div>
       <div class="otile"><span class="label">Update</span><h3>Run the next one</h3><p>A newer download&rsquo;s <code>install.sh</code> replaces the programs and restarts them on the new ones. Your chats, agents, memories and password stay where they are.</p></div>
@@ -259,15 +259,14 @@
       <div>
         <h2 class="h2">The same app, <em>in your pocket.</em></h2>
         <p class="intro">One command, <code>azyl-harbor remote on</code>, publishes Harbor privately on your tailnet with Tailscale: only your
-          Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places become a strip along the top and each
-          app uses its own phone layout. There is an Android app, and Settings shows a QR code to open Harbor from your phone.</p>
+          Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places, with their names, are one bar along the bottom where a thumb reaches, with the pages of the open place in a row above it. There is an Android app, and Settings shows a QR code to open Harbor from your phone.</p>
       </div>
     </div>
     <figure class="shot" style="margin-top: clamp(32px, 4vw, 52px)">
-      <a class="zoom" href="img/phones.webp?v=1" data-zoom data-focus="0.5,0.4">
+      <a class="zoom" href="img/phones.webp?v=2" data-zoom data-focus="0.5,0.4">
         <picture>
-          <img src="img/phones.webp?v=1" width="2400" height="1200" loading="lazy"
-            alt="AZYL.harbor on a phone, three screens. Today, with the five places as a strip along the top and the same figures; AZYL.agents&rsquo; Overview with the greeting &ldquo;Good afternoon, Wally. A few things are waiting.&rdquo;; and a new chat with the model list open as a sheet, with Local models and Remote models."/>
+          <img src="img/phones.webp?v=2" width="2400" height="1200" loading="lazy"
+            alt="AZYL.harbor on a phone, three screens. Today, with the places Today, Chat, Agents, Models and Memory in one bar along the bottom, and what is waiting on you first; AZYL.agents&rsquo; Overview with the greeting &ldquo;Good afternoon, Wally. A few things are waiting.&rdquo;, and its pages Overview, Inbox and Board in a row above the bar; and a new chat with the model list open as a sheet, with Local models and Remote models."/>
         </picture>
         <span class="zoom-hint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.500M4.500 11H1V7.500M11 1L7.200 4.800M1 11l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mouse">Enlarge</span><span class="touch">Tap to enlarge</span></span>
       </a>
@@ -305,6 +304,7 @@
         <div><dt>Notifications</dt><dd>A reply that is ready, a question for you, something to review: when you are looking at another window Harbor tells you, and the window title counts what is waiting. One permission covers every app.</dd></div>
         <div><dt>Two apps side by side</dt><dd>On a wide window, show two apps at once with a divider you can drag. Each lays itself out for its half, and the one with the keyboard sets the address and the title.</dd></div>
         <div><dt>Make an agent from a model</dt><dd>Pick a model, a name, a colour and what it is for. The agent is made in AZYL.agents and answers through AZYL.inference&rsquo;s shared address.</dd></div>
+        <div><dt>A chat that can act, asking first</dt><dd>Switch on Tools and a model in the chat has what an agent has: commands run in a sandbox (the system read-only, your home folder out of sight, only a workspace of its own writable), files in that workspace, the web, a browser, a desktop of its own, and your earlier chats. It asks before any command that could do harm and before touching anything outside its workspace, and every call is noted.</dd></div>
         <div><dt>Hand a chat to an agent</dt><dd>A chat becomes a ticket on the task board, with its latest messages and a link back, and the agent is asked to start (or keeps it as a backlog item, if you prefer).</dd></div>
         <div><dt>Three looks</dt><dd>One app is the default. If you would rather have a rail of apps down the side or a bar along the top, <b>Settings &rarr; Harbor looks like</b> changes it on the same data.</dd></div>
         <div><dt>Light on video memory</dt><dd>A browser keeps video memory for every window, and more for every animation. Harbor keeps its share small, about a third less on a 4K window, so a model can use it instead. <code>azyl-harbor gpu off</code> draws the window on the processor, with none at all.</dd></div>
@@ -359,12 +359,12 @@
       alongside; for commercial use, get in touch.</p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/planetwally/azyl.harbor/releases/latest">Download the suite for Linux <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn secondary" href="https://github.com/planetwally/azyl.harbor/releases/download/v1.2.0/azyl-harbor-1.2.0.apk">Android app</a>
+      <a class="btn secondary" href="https://github.com/planetwally/azyl.harbor/releases/download/v1.3.0/azyl-harbor-1.3.0.apk">Android app</a>
       <a class="btn secondary" href="mailto:wally@azyl.ai?subject=AZYL.harbor%20commercial%20license">Commercial license</a>
     </div>
     <p class="fine shots-note reqs">Linux on x86_64, glibc 2.39 or newer (Fedora 40+, Ubuntu 24.04+, Debian 13+) · Android 11+ ·
       <a href="https://github.com/planetwally/azyl.harbor/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a> (<a href="../memory/">AZYL.memory</a>: PolyForm Strict 1.0.0)</p>
-    <p class="fine shots-note">The download is version 1.2.0, and holds <a href="../inference/">AZYL.inference</a> 1.25.1, <a href="../agents/">AZYL.agents</a> 1.16.0 and <a href="../memory/">AZYL.memory</a> 0.5.2 as well as AZYL.harbor. AZYL.inference is also <a href="https://github.com/planetwally/azyl.inference/releases/latest">a download of its own</a>. AZYL.harbor was called AZYL.studio until version 1.2.</p>
+    <p class="fine shots-note">The download is version 1.3.0, and holds <a href="../inference/">AZYL.inference</a> 1.26.0, <a href="../agents/">AZYL.agents</a> 1.17.0 and <a href="../memory/">AZYL.memory</a> 0.5.2 as well as AZYL.harbor. AZYL.inference is also <a href="https://github.com/planetwally/azyl.inference/releases/latest">a download of its own</a>. AZYL.harbor was called AZYL.studio until version 1.2.</p>
     <p class="fine shots-note">The screenshots show AZYL.harbor with demo data: the agents, rooms, models and readings are illustrative.</p>
   </section>
 
