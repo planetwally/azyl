@@ -1,15 +1,11 @@
 /* The home page, as on the original azyl.ai. Loaded after azyl.js. */
 
-// the tagline decodes in
+// the tagline decodes in once, then stays
 (function () {
-  var lines = [
-    "Safe harbor for AI risk.",
-    "Democratized AI.",
-    "Centralized AI governance."
-  ];
   var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
   var el = document.querySelector(".tagline-text");
-  var sr = document.getElementById("tagline-sr");
+  // the slogan itself lives in the page (the screen-reader copy); this only animates it in
+  var text = document.getElementById("tagline-sr").textContent.trim();
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -62,33 +58,13 @@
     return Promise.all(jobs);
   }
 
-  // letters vanish in random order
-  function erase() {
-    var spans = [].slice.call(el.querySelectorAll(".ch.on"));
-    var order = shuffled(spans);
-    var step = 450 / Math.max(order.length, 1);
-    return Promise.all(order.map(function (s, k) {
-      return wait(k * step).then(function () { s.classList.remove("on"); });
-    }));
-  }
-
   if (reduced) {
-    build(lines[0]).forEach(function (s) { s.classList.add("on"); });
+    build(text).forEach(function (s) { s.classList.add("on"); });
     return;
   }
 
-  (async function loop() {
-    await wait(2300); // let the arc draw and the dot drop first
-    var i = 0;
-    while (true) {
-      sr.textContent = lines[i];
-      await decode(lines[i]);
-      await wait(4500);
-      await erase();
-      await wait(350);
-      i = (i + 1) % lines.length;
-    }
-  })();
+  // let the arc draw and the dot drop first, then the letters decode in and stay put
+  wait(2300).then(function () { return decode(text); });
 })();
 
 // scrolling down the page eases the founder panel's edge in; keep going and it opens
