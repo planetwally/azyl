@@ -54,7 +54,7 @@
     update();
   })();
 
-  // the Products menu opens on hover and focus (CSS); Escape puts it away
+  // the Research Projects menu opens on hover and focus (CSS); Escape puts it away
   $$(".has-menu").forEach(function (item) {
     item.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
@@ -77,7 +77,7 @@
     sheet.id = "menu";
     sheet.setAttribute("aria-label", "Menu");
     sheet.innerHTML = '<div class="sheet-head"><button type="button" class="close" aria-label="Close menu" data-close>' + CROSS + "</button></div>" +
-      '<p class="label">Projects</p><ul class="sheet-products"></ul><ul class="sheet-main"></ul>';
+      '<p class="label">Research Projects</p><ul class="sheet-products"></ul><ul class="sheet-main"></ul>';
     $(".sheet-head", sheet).insertBefore(brand.cloneNode(true), $(".close", sheet));
 
     function add(list, link) {
@@ -134,7 +134,7 @@
   /* ── contact panel ── */
   // Messages are only sent from the real site; every other address is a preview.
   var LIVE = /(^|\.)azyl\.(ai|si)$/i.test(location.hostname);
-  var TOPICS = ["Fractional Chief AI Officer", "Board advisory", "Speaking", "AZYL.agents", "AZYL.memory", "AZYL.inference", "Something else"];
+  var TOPICS = ["Research collaboration", "Speaking", "AZYL.agents", "AZYL.memory", "AZYL.inference", "Something else"];
 
   var contact = (function () {
     var d = document.createElement("dialog");
