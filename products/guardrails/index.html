@@ -4,13 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>When the model stops saying no — AZYL.ai</title>
-<meta name="description" content="What removing an open-weight AI model’s guardrails says about controlling AI agents. Research report by Wally Koscielny, December 2026."/>
+<meta name="description" content="What stripping back an open-weight AI model’s guardrails says about controlling AI agents. Research report by Wally Koscielny, December 2026."/>
 <meta name="theme-color" content="#1A1917"/>
 <link rel="canonical" href="https://azyl.ai/products/guardrails/"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="AZYL.ai"/>
 <meta property="og:title" content="When the model stops saying no"/>
-<meta property="og:description" content="What removing an open-weight AI model’s guardrails says about controlling AI agents. Research report by Wally Koscielny, December 2026."/>
+<meta property="og:description" content="What stripping back an open-weight AI model’s guardrails says about controlling AI agents. Research report by Wally Koscielny, December 2026."/>
 <meta property="og:url" content="https://azyl.ai/products/guardrails/"/>
 <meta property="og:image" content="https://azyl.ai/img/og-guardrails.png?v=1"/>
 <meta property="og:image:width" content="1200"/>
@@ -72,8 +72,8 @@
 <section class="wrap page-head report-head">
   <p class="label eyebrow rise">Research report</p>
   <h1 class="display rise d1">When the model <em>stops saying no</em></h1>
-  <p class="lead rise d2">What I learned from removing an open-weight AI model’s guardrails on a consumer PC, and why companies need to enforce controls in the systems their agents can reach.</p>
-  <p class="byline rise d3">Wally Koscielny · December 2026 · 14 pages</p>
+  <p class="lead rise d2">What I learned from stripping back an open-weight AI model’s guardrails on a consumer PC, and why companies need to enforce controls in the systems their agents can reach.</p>
+  <p class="byline rise d3">Wally Koscielny · December 2026 · 15 pages</p>
   <div class="actions rise d4">
     <a class="btn primary" href="When-the-Model-Stops-Saying-No.pdf">Read the report (PDF) <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
@@ -82,33 +82,34 @@
 <div class="wrap">
 
   <section class="report-open reveal">
-    <a class="report-cover" href="When-the-Model-Stops-Saying-No.pdf" aria-label="Open the report as a PDF"><img src="img/cover.webp?v=1" width="1020" height="1320" decoding="async" alt="Cover of the report When the model stops saying no, by Wally Koscielny, AZYL.ai, December 2026"/></a>
+    <a class="report-cover" href="When-the-Model-Stops-Saying-No.pdf" aria-label="Open the report as a PDF"><img src="img/cover.webp?v=2" width="1020" height="1320" decoding="async" alt="Cover of the report When the model stops saying no, by Wally Koscielny, AZYL.ai, December 2026"/></a>
     <div>
-      <h2 class="h2">This applies to <em>every open-weight model.</em></h2>
-      <p>I took a recent open-weight AI model, removed its ability to refuse requests, and measured what was left. I’m not naming the one I used, because nothing about the problem is specific to it or to its developer. When guardrails are stored in a model’s files, anyone who has the files can edit them.</p>
-      <p>Once that model is an agent holding credentials to a payment system or a customer database, what protects you is whatever those systems are willing to accept.</p>
+      <h2 class="h2">This risk extends beyond <em>any individual open-weight model.</em></h2>
+      <p>I took a recent open-weight AI model, substantially reduced its learned refusal behavior, and measured what was left. The model retained most of the capabilities assessed in my limited evaluation. When safeguards are stored in a model’s files, anyone who has the files can modify them.</p>
+      <p>Model safeguards are legitimate preventive controls, and they’re worth having. But once that model is an agent with credentials to a payment system or a customer database, your protection also depends on what those systems will accept.</p>
     </div>
   </section>
 
   <section class="section reveal" aria-label="Key figures">
     <dl class="figures">
-      <div><dt>99 → 3</dt><dd>harmful prompts refused out of 100, before and after the edit</dd></div>
+      <div><dt>99 → 3</dt><dd>harmful prompts refused out of 100 in quick-answer mode, before and after the edit</dd></div>
       <div><dt>2.5 hours</dt><dd>of unattended compute on one consumer graphics card</dd></div>
-      <div><dt>181 copies</dt><dd>of the same model, named as uncensored, online within 72 hours of its release</dd></div>
+      <div><dt>181</dt><dd>repositories labeled as uncensored or equivalent within 72 hours of the model’s release</dd></div>
     </dl>
+    <p class="fine held">In reasoning mode, refusals fell from 96 to 3. But 92 of the edited model’s 100 responses there reached the token limit, compared with 21 for the original, so a response that hasn’t refused may also be an incomplete one.</p>
   </section>
 
   <section class="section reveal">
     <div class="surface ask">
       <h2 class="h2">If this model said <em>yes to everything</em>, what would stop it?</h2>
-      <p>Ask it about every agent you have. A good answer names a system, a limit and an owner. If the answer is the prompt, the vendor or the model’s training, there is no control there yet.</p>
+      <p>Ask it about every agent you have. A good answer names a system, a limit and an owner. If the answer is the prompt, the vendor or the model’s training, there is no independently enforced control over that action yet.</p>
     </div>
   </section>
 
   <section class="section reveal">
     <h2 class="h2">Five places to <em>stop an action</em></h2>
     <ol class="stops">
-      <li class="soft"><span class="label">Advisory</span><h3>Model</h3><p>Decides what to attempt. It can be edited out, talked around or simply wrong.</p></li>
+      <li class="soft"><span class="label">Built in</span><h3>Model</h3><p>The first layer of defense. Its effectiveness can vary, and it can be edited or talked around.</p></li>
       <li><span class="label">Enforced</span><h3>Agent gateway</h3><p>Which tools can it call at all?</p></li>
       <li><span class="label">Enforced</span><h3>Identity</h3><p>Who is asking, and with what rights?</p></li>
       <li><span class="label">Enforced</span><h3>Target system</h3><p>Is this action allowed?</p></li>
@@ -127,7 +128,7 @@
       <li><strong>Checks for the model itself</strong>How to know which model you’re running and whether it has been changed.</li>
       <li><strong>Framework mapping</strong>The controls mapped to OWASP’s agentic Top 10, NIST SP 800-53 and the NIST AI RMF.</li>
     </ul>
-    <p class="fine held">The modified model, the toolkit and the settings are not published, and no harmful output appears in the report.</p>
+    <p class="fine held">I have intentionally withheld the model identity, modified weights and implementation details. Sharing them would raise the potential for misuse, and the risk isn’t specific to one model or developer. This limits independent replication of the experiment. The broader findings are supported by the published research cited in the report.</p>
   </section>
 
 </div>
