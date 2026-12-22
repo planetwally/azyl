@@ -2,7 +2,8 @@
 
 :root { --section: clamp(72px, 8vw, 112px); }
 
-.report-head .display { max-width: 11em; }
+.report-head .display { max-width: 17em; font-size: clamp(36px, 5.4vw, 66px); }
+.report-head .display em { display: block; }
 .report-head .lead { max-width: 40em; margin: 26px auto 0; text-wrap: balance; }
 .report-head .byline { margin-top: 24px; font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.06em; color: var(--muted); }
 .report-head .actions { justify-content: center; margin-top: 34px; }

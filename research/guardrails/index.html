@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>When the model stops saying no — AZYL.ai</title>
-<meta name="description" content="What stripping back an open-weight AI model’s guardrails says about controlling AI agents. Research report by Wally Koscielny, December 2026."/>
+<title>Open-Weight Model Guardrails and the Case for System Controls — AZYL.ai</title>
+<meta name="description" content="Findings from reducing an open-weight model’s guardrails on a consumer PC, what that means when AI agents take real actions, and practical controls for companies deploying them."/>
 <meta name="theme-color" content="#1A1917"/>
 <link rel="canonical" href="https://azyl.ai/research/guardrails/"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="AZYL.ai"/>
-<meta property="og:title" content="When the model stops saying no"/>
-<meta property="og:description" content="What stripping back an open-weight AI model’s guardrails says about controlling AI agents. Research report by Wally Koscielny, December 2026."/>
+<meta property="og:title" content="Open-Weight Model Guardrails and the Case for System Controls"/>
+<meta property="og:description" content="Findings from reducing an open-weight model’s guardrails on a consumer PC, what that means when AI agents take real actions, and practical controls for companies deploying them."/>
 <meta property="og:url" content="https://azyl.ai/research/guardrails/"/>
-<meta property="og:image" content="https://azyl.ai/img/og-guardrails.png?v=1"/>
+<meta property="og:image" content="https://azyl.ai/img/og-guardrails.png?v=2"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="When the model stops saying no. Research report, AZYL.ai"/>
+<meta property="og:image:alt" content="Open-Weight Model Guardrails and the Case for System Controls. Research report by Wally Koscielny, AZYL.ai"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="../../favicon.ico" sizes="any"/>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"/>
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../../assets/azyl.css"/>
 <link rel="stylesheet" href="../../assets/bar.css"/>
 <link rel="stylesheet" href="../../assets/panels.css"/>
-<link rel="stylesheet" href="../../assets/report.css?v=1"/>
+<link rel="stylesheet" href="../../assets/report.css?v=2"/>
 <script>
   (function (d) {
     d.classList.add("js");
@@ -55,7 +55,7 @@
           <a href="../../research/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
           <a href="../../research/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
           <a href="../../research/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
-          <a href="../../research/guardrails/" aria-current="page"><span class="product-name report-name">When the model stops saying no</span><span class="product-tag">Research report, December 2026.</span></a>
+          <a href="../../research/guardrails/" aria-current="page"><span class="product-name report-name">Open-Weight Model Guardrails</span><span class="product-tag">Research report, December 2026.</span></a>
           <a class="menu-all" href="../../research/">All research projects</a>
         </div>
       </li>
@@ -71,20 +71,20 @@
 
 <section class="wrap page-head report-head">
   <p class="label eyebrow rise">Research report</p>
-  <h1 class="display rise d1">When the model <em>stops saying no</em></h1>
-  <p class="lead rise d2">What I learned from stripping back an open-weight AI model’s guardrails on a consumer PC, and why companies need to enforce controls in the systems their agents can reach.</p>
+  <h1 class="display rise d1">Open-Weight Model Guardrails <em>and the Case for System Controls</em></h1>
+  <p class="lead rise d2">Findings from reducing an open-weight model’s guardrails on a consumer PC, what that means when AI agents take real actions, and practical controls for companies deploying them.</p>
   <p class="byline rise d3">Wally Koscielny · December 2026 · 15 pages</p>
   <div class="actions rise d4">
-    <a class="btn primary" href="When-the-Model-Stops-Saying-No.pdf">Read the report (PDF) <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn primary" href="Open-Weight-Model-Guardrails.pdf">Read the report (PDF) <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
 <div class="wrap">
 
   <section class="report-open reveal">
-    <a class="report-cover" href="When-the-Model-Stops-Saying-No.pdf" aria-label="Open the report as a PDF"><img src="img/cover.webp?v=2" width="1020" height="1320" decoding="async" alt="Cover of the report When the model stops saying no, by Wally Koscielny, AZYL.ai, December 2026"/></a>
+    <a class="report-cover" href="Open-Weight-Model-Guardrails.pdf" aria-label="Open the report as a PDF"><img src="img/cover.webp?v=3" width="1020" height="1320" decoding="async" alt="Cover of the report Open-Weight Model Guardrails and the Case for System Controls, by Wally Koscielny, AZYL.ai, December 2026"/></a>
     <div>
-      <h2 class="h2">This risk extends beyond <em>any individual open-weight model.</em></h2>
+      <h2 class="h2">The risk goes <em>beyond one model.</em></h2>
       <p>I took a recent open-weight AI model, substantially reduced its learned refusal behavior, and measured what was left. The model retained most of the capabilities assessed in my limited evaluation. When safeguards are stored in a model’s files, anyone who has the files can modify them.</p>
       <p>Model safeguards are legitimate preventive controls, and they’re worth having. But once that model is an agent with credentials to a payment system or a customer database, your protection also depends on what those systems will accept.</p>
     </div>
@@ -138,7 +138,7 @@
   <h2 class="h2">Questions <em>about the report?</em></h2>
   <p class="lead">Disagreements are welcome too. Messages go directly to Wally.</p>
   <div class="actions">
-    <a class="btn primary" href="When-the-Model-Stops-Saying-No.pdf">Read the report (PDF) <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn primary" href="Open-Weight-Model-Guardrails.pdf">Read the report (PDF) <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="btn secondary" href="mailto:wally@azyl.ai" data-contact data-topic="Research collaboration">Get in touch</a>
   </div>
 </section>
@@ -159,7 +159,7 @@
         <li><a href="../../research/agents/">AZYL.agents</a></li>
         <li><a href="../../research/memory/">AZYL.memory</a></li>
         <li><a href="../../research/inference/">AZYL.inference</a></li>
-        <li><a href="../../research/guardrails/">When the model stops saying no</a></li>
+        <li><a href="../../research/guardrails/">Open-Weight Model Guardrails</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
