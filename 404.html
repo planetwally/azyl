@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<!-- products/ is now research/: send old file links, such as the report PDF, to the new address -->
+<script>if (location.pathname.indexOf("/products/") === 0) location.replace("/research/" + location.pathname.slice(10) + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Page not found — AZYL.ai</title>
 <meta name="description" content="This page could not be found."/>
@@ -38,14 +40,14 @@
   <nav class="nav" aria-label="Main">
     <ul>
       <li class="has-menu">
-        <a class="nav-link" href="/products/">Research Projects <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <a class="nav-link" href="/research/">Research Projects <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
         <div class="menu">
-          <a href="/products/harbor/"><span class="product-name">AZYL<span>.harbor</span></span><span class="product-tag">Governed agentic AI, local and remote.</span></a>
-          <a href="/products/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
-          <a href="/products/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
-          <a href="/products/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
-          <a href="/products/guardrails/"><span class="product-name report-name">When the model stops saying no</span><span class="product-tag">Research report, December 2026.</span></a>
-          <a class="menu-all" href="/products/">All research projects</a>
+          <a href="/research/harbor/"><span class="product-name">AZYL<span>.harbor</span></span><span class="product-tag">Governed agentic AI, local and remote.</span></a>
+          <a href="/research/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
+          <a href="/research/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
+          <a href="/research/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
+          <a href="/research/guardrails/"><span class="product-name report-name">When the model stops saying no</span><span class="product-tag">Research report, December 2026.</span></a>
+          <a class="menu-all" href="/research/">All research projects</a>
         </div>
       </li>
       <li><a class="nav-link" href="/#founder">Founder</a></li>
@@ -66,7 +68,7 @@
   <p class="lead rise d3">The address may have changed, or it was never here.</p>
   <div class="actions mid rise d4">
     <a class="btn primary" href="/">Back to the home page <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="btn secondary" href="/products/">Research Projects</a>
+    <a class="btn secondary" href="/research/">Research Projects</a>
   </div>
 </section>
 </main>
@@ -81,11 +83,11 @@
       <nav aria-label="Research Projects">
         <p class="label">Research Projects</p>
         <ul>
-        <li><a href="/products/harbor/">AZYL.harbor</a></li>
-        <li><a href="/products/agents/">AZYL.agents</a></li>
-        <li><a href="/products/memory/">AZYL.memory</a></li>
-        <li><a href="/products/inference/">AZYL.inference</a></li>
-        <li><a href="/products/guardrails/">When the model stops saying no</a></li>
+        <li><a href="/research/harbor/">AZYL.harbor</a></li>
+        <li><a href="/research/agents/">AZYL.agents</a></li>
+        <li><a href="/research/memory/">AZYL.memory</a></li>
+        <li><a href="/research/inference/">AZYL.inference</a></li>
+        <li><a href="/research/guardrails/">When the model stops saying no</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

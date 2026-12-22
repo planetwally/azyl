@@ -4,162 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Research Projects — AZYL.ai</title>
-<meta name="description" content="AZYL.agents, AZYL.memory and AZYL.inference: tools for running AI you can account for."/>
-<meta name="theme-color" content="#1A1917"/>
 <meta name="robots" content="noindex"/>
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content="AZYL.ai"/>
+<link rel="canonical" href="https://azyl.ai/research/"/>
 <meta property="og:title" content="Research Projects — AZYL.ai"/>
 <meta property="og:description" content="AZYL.agents, AZYL.memory and AZYL.inference: tools for running AI you can account for."/>
-<meta property="og:url" content="https://azyl.ai/products/"/>
+<meta property="og:url" content="https://azyl.ai/research/"/>
 <meta property="og:image" content="https://azyl.ai/img/og.png?v=2"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="AZYL.ai — Responsible AI Research"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="../favicon.ico" sizes="any"/>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
-<link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
-<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="../assets/azyl.css"/>
-<link rel="stylesheet" href="../assets/bar.css"/>
-<link rel="stylesheet" href="../assets/panels.css"/>
-<script>
-  (function (d) {
-    d.classList.add("js");
-    addEventListener("pagereveal", function (e) {
-      if (!e.viewTransition) return;
-      d.classList.add("vt-in", "vt");
-      e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
-    });
-    addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
-    // if the main script never arrives, show everything rather than leave sections hidden
-    setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
-  })(document.documentElement);
-</script>
-<script src="../assets/azyl.js" defer></script>
+<!-- GitHub Pages can't redirect, so the page does; the script keeps ?via=si and #anchors -->
+<script>location.replace("../research/" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=../research/"/>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1A1917;color:#D6D2CA;font:16px system-ui,sans-serif}a{color:#DCFF2E}</style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <a class="brand" href="../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
-  <nav class="nav" aria-label="Main">
-    <ul>
-      <li class="has-menu">
-        <a class="nav-link" href="../products/" aria-current="page">Research Projects <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
-        <div class="menu">
-          <a href="../products/harbor/"><span class="product-name">AZYL<span>.harbor</span></span><span class="product-tag">Governed agentic AI, local and remote.</span></a>
-          <a href="../products/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
-          <a href="../products/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
-          <a href="../products/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
-          <a href="../products/guardrails/"><span class="product-name report-name">When the model stops saying no</span><span class="product-tag">Research report, December 2026.</span></a>
-          <a class="menu-all" href="../products/" aria-current="page">All research projects</a>
-        </div>
-      </li>
-      <li><a class="nav-link" href="../#founder">Founder</a></li>
-    </ul>
-  </nav>
-  <a class="nav-contact" href="mailto:wally@azyl.ai" data-contact><span class="long">Get in touch</span><span class="short">Contact</span></a>
-  <button type="button" class="burger" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1h14M1 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-  <span class="progress" aria-hidden="true"></span>
-</header>
-
-<main id="main">
-
-<section class="wrap page-head">
-  <p class="label eyebrow rise">Research Projects</p>
-  <h1 class="display rise d1">Four tools for running AI <em>you can account for.</em></h1>
-</section>
-
-<div class="wrap">
-  <article class="product-row reveal">
-    <a class="surface glow row-shot" href="harbor/" tabindex="-1" aria-hidden="true"><img src="harbor/img/card.webp?v=2" width="960" height="600" loading="lazy" decoding="async" alt=""/></a>
-    <div>
-      <h2><span class="product-name">AZYL<span>.harbor</span></span></h2>
-      <p class="product-tag">Governed agentic AI, local and remote.</p>
-      <p>One download for the whole suite, and one app to open it: your local models, your agents and what they remember behind one sidebar, one search and one password, with a chat that can start with a model or an agent. Each part still runs on its own. For Linux and Android.</p>
-      <a class="btn secondary" href="harbor/">Explore AZYL.harbor <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </article>
-  <article class="product-row reveal">
-    <a class="surface glow row-shot" href="agents/" tabindex="-1" aria-hidden="true"><img src="agents/img/card.webp?v=3" width="960" height="600" fetchpriority="high" decoding="async" alt=""/></a>
-    <div>
-      <h2><span class="product-name">AZYL<span>.agents</span></span></h2>
-      <p class="product-tag">All your agents, one harbor.</p>
-      <p>Claude, Grok, Hermes and local models working as one team: shared rooms, a task board and an org chart. Every tool call is on the record, and every risky action waits for your approval.</p>
-      <a class="btn secondary" href="agents/">Explore AZYL.agents <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </article>
-  <article class="product-row reveal">
-    <a class="surface glow row-shot" href="memory/" tabindex="-1" aria-hidden="true"><img src="memory/img/card.webp?v=3" width="960" height="600" loading="lazy" decoding="async" alt=""/></a>
-    <div>
-      <h2><span class="product-name">AZYL<span>.memory</span></span></h2>
-      <p class="product-tag">Memory you can audit.</p>
-      <p>Long-term memory for AI agents with a chain of custody: every fact points back to the words it came from, and its trust is earned from the source. One Rust binary, one SQLite file, and a browser to see it all.</p>
-      <a class="btn secondary" href="memory/">Explore AZYL.memory <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </article>
-  <article class="product-row reveal">
-    <a class="surface glow row-shot" href="inference/" tabindex="-1" aria-hidden="true"><img src="inference/img/card.webp?v=4" width="960" height="600" loading="lazy" decoding="async" alt=""/></a>
-    <div>
-      <h2><span class="product-name">AZYL<span>.inference</span></span></h2>
-      <p class="product-tag">Your models, on your hardware.</p>
-      <p>Local models on llama.cpp without the command line, with other engines as options. It installs and supervises them, loads models when asked, unloads them when idle, and shows them at work.</p>
-      <a class="btn secondary" href="inference/">Explore AZYL.inference <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </article>
-  <article class="product-row reveal">
-    <a class="surface glow row-shot" href="guardrails/" tabindex="-1" aria-hidden="true"><img src="guardrails/img/card.webp?v=2" width="960" height="600" loading="lazy" decoding="async" alt=""/></a>
-    <div>
-      <h2><span class="product-name report-name">When the model stops saying no</span></h2>
-      <p class="product-tag">Research report, December 2026.</p>
-      <p>I stripped back an open-weight AI model’s guardrails on a consumer PC. Refusals went from 99 out of 100 harmful prompts to 3. The report covers what that means for companies putting AI agents to work, and the controls to enforce in the systems those agents can reach.</p>
-      <a class="btn secondary" href="guardrails/">Read the report <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </article>
-</div>
-
-<section class="wrap closing reveal">
-  <svg class="mark-echo" viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="6.500"/></svg>
-  <h2 class="h2">Not sure where <em>to start?</em></h2>
-  <p class="lead">A few lines on your agents, your models and your data is plenty. Messages go directly to Wally.</p>
-  <div class="actions">
-    <a class="btn primary" href="mailto:wally@azyl.ai" data-contact data-topic="Something else">Start a conversation <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
-        <p>Safe harbor for AI risk.</p>
-      </div>
-      <nav aria-label="Research Projects">
-        <p class="label">Research Projects</p>
-        <ul>
-        <li><a href="../products/harbor/">AZYL.harbor</a></li>
-        <li><a href="../products/agents/">AZYL.agents</a></li>
-        <li><a href="../products/memory/">AZYL.memory</a></li>
-        <li><a href="../products/inference/">AZYL.inference</a></li>
-        <li><a href="../products/guardrails/">When the model stops saying no</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Company">
-        <p class="label">Company</p>
-        <ul>
-          <li><a href="../#founder">Founder</a></li>
-          <li><a href="https://www.linkedin.com/in/planetwally" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
-          <li><a href="mailto:wally@azyl.ai" data-contact>Get in touch</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="footer-base"><span>© 2026 AZYL<span data-tld>.ai</span></span></div>
-  </div>
-</footer>
-</body>
+<body><p>This page has moved to <a href="../research/">azyl.ai/research/</a></p></body>
 </html>
