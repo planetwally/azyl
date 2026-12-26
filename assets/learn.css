@@ -18,6 +18,8 @@
 .course * { min-width: 0; }
 .js .view { display: none; }
 .js .view.on { display: block; }
+/* a direct link to a lesson opens at the top of the page, clear of the top bar */
+.view { scroll-margin-top: 400px; }
 
 /* ── layout ── */
 .band { padding: clamp(32px, 4.6vw, 64px) var(--gutter); }
