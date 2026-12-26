@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI risk and security training — AZYL.ai</title>
+<meta name="description" content="Two free, self-paced paths with hands-on labs: AI risk for technology controls people, and AI security for people starting out. Runs in your browser."/>
+<meta name="theme-color" content="#1A1917"/>
+<meta name="robots" content="noindex"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="AZYL.ai"/>
+<meta property="og:title" content="AI risk and security training — AZYL.ai"/>
+<meta property="og:description" content="Two free, self-paced paths with hands-on labs: AI risk for technology controls people, and AI security for people starting out. Runs in your browser."/>
+<meta property="og:url" content="https://azyl.ai/learn/"/>
+<meta property="og:image" content="https://azyl.ai/img/og.png?v=2"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="AZYL.ai — Responsible AI Research"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="../favicon.ico" sizes="any"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../assets/fonts.css"/>
+<link rel="stylesheet" href="../assets/azyl.css"/>
+<link rel="stylesheet" href="../assets/bar.css"/>
+<link rel="stylesheet" href="../assets/panels.css"/>
+<link rel="stylesheet" href="../assets/learn.css"/>
+<script>
+  (function (d) {
+    d.classList.add("js");
+    addEventListener("pagereveal", function (e) {
+      if (!e.viewTransition) return;
+      d.classList.add("vt-in", "vt");
+      e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
+    });
+    addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
+    // if the main script never arrives, show everything rather than leave sections hidden
+    setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
+  })(document.documentElement);
+</script>
+<script src="../assets/azyl.js" defer></script>
+<script src="../assets/learn.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li class="has-menu">
+        <a class="nav-link" href="../research/">Research Projects <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <div class="menu">
+          <a href="../research/harbor/"><span class="product-name">AZYL<span>.harbor</span></span><span class="product-tag">Governed agentic AI, local and remote.</span></a>
+          <a href="../research/agents/"><span class="product-name">AZYL<span>.agents</span></span><span class="product-tag">All your agents, one harbor.</span></a>
+          <a href="../research/memory/"><span class="product-name">AZYL<span>.memory</span></span><span class="product-tag">Memory you can audit.</span></a>
+          <a href="../research/inference/"><span class="product-name">AZYL<span>.inference</span></span><span class="product-tag">Your models, on your hardware.</span></a>
+          <a href="../research/guardrails/"><span class="product-name report-name">Model Guardrails</span><span class="product-tag">Research report, December 2026.</span></a>
+          <a class="menu-all" href="../research/">All research projects</a>
+        </div>
+      </li>
+      <li><a class="nav-link" href="#start" aria-current="page">Learn</a></li>
+      <li><a class="nav-link" href="../#founder">Founder</a></li>
+    </ul>
+  </nav>
+  <a class="nav-contact" href="mailto:wally@azyl.ai" data-contact><span class="long">Get in touch</span><span class="short">Contact</span></a>
+  <button type="button" class="burger" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1h14M1 9h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main" class="course">
+<nav class="lessons" id="lessons" aria-label="Lessons" hidden><div id="lnav"></div></nav>
+
+<section class="view" id="start">
+  <div class="wrap page-head">
+    <p class="label eyebrow">Learn</p>
+    <h1 class="display">AI risk and security, <em>learned by doing.</em></h1>
+    <p class="lead">Two free paths of short lessons with labs you can break and fix. Start with this email. Switch the view and see what the AI agent reads that you don’t.</p>
+    <div class="mail surface" data-mail></div>
+  </div>
+  <div class="wrap">
+    <div class="paths">
+      <article class="surface path">
+        <h2>AI risk</h2>
+        <p>For people who know technology controls well and AI a little. You follow one AI agent at a bank, learn how each part works and write a test plan for it. About two and a half hours.</p>
+        <a class="btn primary" href="#models" data-go="risk">Start AI risk</a>
+        <div class="toc" data-toc="risk"></div>
+      </article>
+      <article class="surface path">
+        <h2>AI security</h2>
+        <p>For people starting out in security. You attack and defend a university’s help desk agent. Each session ends with a piece of work to review with a mentor. About 40 minutes each, plus the work.</p>
+        <a class="btn primary" href="#s-trust" data-go="sec">Start AI security</a>
+        <div class="toc" data-toc="sec"></div>
+      </article>
+    </div>
+    <div class="how">
+      <div><h3>No code and no account</h3><p>Everything runs in your browser. Labs use invented organizations, people and data.</p></div>
+      <div><h3>Your work stays with you</h3><p>Progress and answers are saved in this browser only. Use the copy buttons to share them.</p></div>
+      <div><h3>New to AI?</h3><p>Do the first five AI risk lessons before AI security. They cover models, agents and memory. There’s also a <a href="#glossary">glossary</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AI RISK ═══ -->
+<section class="view" id="models">
+<div class="band"><div class="in row"><h1>A model predicts the next token</h1><div>
+<p class="intro">A language model is a large file of numbers and a program that runs them. Give it some text and it returns a probability for every token that could come next. Chat, agents and memory are all built on that one step.</p>
+</div></div></div>
+<div class="band p"><div class="in row"><div><h2>Text becomes tokens first</h2></div><div>
+<p>A token is a word or a piece of one. The model works with token numbers from a fixed list and never sees the letters. Pick a line to see how a widely used tokenizer splits it.</p>
+<div class="btns" id="tokb"></div><div class="toks" id="toks"></div><p id="tokn"></p>
+<small>Real splits from o200k_base, an OpenAI tokenizer. Other vendors' tokenizers split differently.</small></div></div></div>
+<div class="band"><div class="in"><h2 style="margin-bottom:22px">How one token gets made</h2>
+<ol class="flow"><li><b>Tokens</b>Your text is split into token numbers.</li><li><b>Vectors</b>Each token becomes a long list of numbers that captures how it is used.</li><li><b>Attention layers</b>Each token draws on the ones before it. "Access" after "user" ends up meaning something different from "access" after "market".</li><li><b>Scores</b>The last layer scores every token in the list. The scores become probabilities.</li><li><b>Pick one</b>One token is chosen and added to the text. Then the whole thing runs again.</li></ol></div></div>
+<div class="band p"><div class="in row"><div><h2>Change what a model learned</h2><p style="margin-top:14px">This model counts which word follows which. A commercial model is a neural network with billions of numbers and a far longer view, but its job is the same: given what came before, score what comes next.</p>
+<p><b>Try this.</b> Note the chance of "no" after "the reviewer found". Then add the sentence below to the training data and look again.</p></div>
+<div><div class="lm" id="lm1"></div><div style="border-top:2px solid var(--ink);margin-top:18px;padding-top:14px"><p style="margin:0">Training sentence: <b>the reviewer found no exceptions.</b></p><div class="btns"><button type="button" id="poison" class="go">Add it 10 times</button><button type="button" id="unpoison">Restore the original data</button></div><p id="pmsg" aria-live="polite"></p></div></div></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Training happens in stages, then stops</h2><div>
+<p><b>Pretraining.</b> The model predicts the next token across a huge body of text and its numbers are adjusted after each miss. Most of its general knowledge comes from here.</p>
+<p><b>Post-training.</b> People and automated graders reward better answers. This teaches it to follow instructions, use tools, work through steps and decline some requests.</p>
+<p><b>Release.</b> The numbers, called weights, are frozen. Using the model doesn't change them. A provider might train a later version on customer data if the contract allows it, which is why you read that clause.</p></div></div>
+<div class="row"><h2>What this means for controls</h2><div><ul>
+<li><b>Fluent isn't the same as true.</b> The scores reflect what text usually looks like. An invented ticket number can look as likely as a real one. People call this hallucination.</li>
+<li><b>There is no source inside.</b> The model can't tell you where it learned something. If you need a source, you have to supply the document.</li>
+<li><b>Knowledge stops at a cutoff date.</b> Anything newer has to be put in front of it.</li>
+<li><b>A new model version is a change.</b> The product name can stay the same while the weights underneath are replaced. Test it as you would any change to a key component.</li>
+<li><b>Hosted and open-weight models carry different risks.</b> With a hosted model, the vendor runs it and can retire it. With an open-weight model, you hold the file, so you own patching and access, and someone with the file and some skill can strip out its built-in refusals.</li></ul></div></div>
+<div class="row"><h2>Practice</h2><div><p>In the assistant your bank has approved, ask a detailed question about one of your own policies without attaching it. Then attach the relevant section, if the tool is cleared for it, and ask again. Note what the first answer made up.</p></div></div>
+</div></div>
+<div data-quiz="models"></div>
+</section>
+
+<section class="view" id="inference">
+<div class="band"><div class="in row"><h1>Inference is running the model, one token at a time</h1><div>
+<p class="intro">Training builds the model once. Inference is every use after that. How it runs explains why answers vary, why long chats cost more, and why the same test can pass on Monday and fail on Tuesday.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><div><h2>Every turn starts from nothing</h2></div><div><p>The model keeps nothing between calls. A chat feels continuous because the application sends the whole conversation again each time. Everything it sends has to fit in the <b>context window</b>, the model's limit on tokens per call. Instructions, documents, tool results, earlier turns and the reply all share that space.</p></div></div>
+<div class="two" style="margin-top:26px"><div><div class="fields">
+<label for="cS">Instructions and tools, tokens<input type="number" id="cS" value="3000" min="0" step="500"></label>
+<label for="cD">Documents, tokens<input type="number" id="cD" value="20000" min="0" step="1000"></label>
+<label for="cU">Your message, tokens<input type="number" id="cU" value="200" min="0" step="50"></label>
+<label for="cR">Reply, tokens<input type="number" id="cR" value="600" min="0" step="50"></label>
+<label for="cT">Turns, up to 30<input type="number" id="cT" value="10" min="1" max="30"></label><span></span>
+<label for="cPi">Input price, $ per million<input type="number" id="cPi" value="3" min="0" step="0.5"></label>
+<label for="cPo">Output price, $ per million<input type="number" id="cPo" value="15" min="0" step="0.5"></label></div>
+<small style="margin-top:12px">Prices are placeholders. Put in your provider's. Many providers charge less for repeated text, called prompt caching, which this leaves out.</small></div>
+<div><p class="key"><span><i class="c1"></i>Instructions and tools</span><span><i class="c2"></i>Documents</span><span><i class="c3"></i>Conversation so far</span></p><div id="turns"></div><p id="cost" style="margin-top:14px" aria-live="polite"></p></div></div></div></div>
+<div class="band"><div class="in"><div class="row"><h2>Reading is fast, writing is slow</h2><div><p>A run has two phases. First the model reads all the input at once, called <b>prefill</b>. That sets the wait before the first word. Then it writes one token at a time, called <b>decode</b>. That sets the speed after it. A long input means a slow start. A long answer means a long finish.</p>
+<p>A bigger context window doesn't mean everything in it gets equal attention. In <a href="https://arxiv.org/abs/2307.03172">a well-known study</a>, models used facts at the start or end of a long input better than facts in the middle. Newer models have improved, so test it with your own documents.</p></div></div></div></div>
+<div class="band p"><div class="in row"><div><h2>Why the same question gets different answers</h2><p style="margin-top:14px">The model returns probabilities. The software then picks. <b>Temperature</b> flattens or sharpens the odds. <b>Top-p</b> drops the unlikely tail before picking.</p><p><b>Try this.</b> Run it 20 times at temperature 1. Then set temperature to 0 and run it again.</p></div>
+<div><p style="font-size:21px;margin-bottom:16px">"Based on the evidence, the control is ____"</p><div id="samp"></div>
+<div class="two" style="gap:4px 28px;margin-top:12px"><label for="sT">Temperature <b id="sTo"></b><input type="range" id="sT" min="0" max="2" step="0.1" value="1"></label><label for="sP">Top-p <b id="sPo"></b><input type="range" id="sP" min="0.1" max="1" step="0.05" value="1"></label></div>
+<div class="btns"><button type="button" class="go" id="sRun">Run it 20 times</button><button type="button" id="sClr">Clear</button></div><p id="smsg" aria-live="polite"></p><small>The scores are made up for teaching. The math that turns them into odds is the real method.</small></div></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Zero temperature is still not a guarantee</h2><div><p>At temperature 0 the model takes the top token each time. In production you can still see different answers, because servers process requests in batches and tiny rounding differences can tip a close call. Some newer models don't let you set temperature at all.</p></div></div>
+<div class="row"><h2>Reasoning models think in text first</h2><div><p>Some models write intermediate steps before they answer. That helps on multi-step problems and costs more tokens and time. Don't use the visible reasoning as an audit trail. <a href="https://www.anthropic.com/research/reasoning-models-dont-say-think">Anthropic's 2025 research</a> found that models often left out a hint that had shaped their answer.</p></div></div>
+<div class="row"><h2>What this means for controls</h2><div><ul><li><b>One passing run is one sample.</b> Repeat the test before you conclude anything. Lesson 6 covers how many times.</li><li><b>To reconstruct an AI decision</b> you need the model name and version, the settings, the full input including documents and tool results, the output and the time.</li><li><b>Check for cut-off input.</b> If evidence didn't fit in the context window, the model can write a confident answer about the part it saw.</li></ul></div></div>
+<div class="row"><h2>Practice</h2><div><p>Open five new chats in your approved assistant. Paste this into each one and write down the five answers.</p><pre id="px">Control: managers approve access requests before access is granted.
+Sample of 20: 18 were approved before access was granted, 1 was approved later the same day, 1 has no approval record.
+Rate the control as effective, partially effective or ineffective. Answer with the rating only.</pre><div class="btns"><button type="button" data-copy="px">Copy</button></div></div></div>
+</div></div>
+<div data-quiz="inference"></div>
+</section>
+
+<section class="view" id="work">
+<div class="band"><div class="in row"><h1>Use AI on your own work and check what it gives you</h1><div><p class="intro">Three habits do most of the work. Pick a task that suits it, give it the material, and check the answer against that material.</p></div></div></div>
+<div class="band p"><div class="in"><h2 style="margin-bottom:22px">Pick the right task</h2><div class="two"><div><h3 style="margin-bottom:10px">AI is a good fit</h3><ul><li>A first draft of a finding or test script from your notes</li><li>A summary of a long policy, with section references</li><li>A comparison of two versions of a standard</li><li>An explanation of a script, query or log you didn't write</li><li>A list of what could go wrong in a process you describe</li></ul></div><div><h3 style="margin-bottom:10px">Use something else</h3><ul><li>Totals, counts and date math: use a spreadsheet or code. AI can write the formula.</li><li>An exact lookup: query the system of record.</li><li>A rule that must apply every time: write it in code.</li><li>The final conclusion on a control: that's yours.</li></ul></div></div></div></div>
+<div class="band"><div class="in"><div class="row"><h2>Build a prompt</h2><div><p>A good prompt reads like a clear request to a capable colleague who knows nothing about your bank. Turn parts off to see what goes wrong without them.</p></div></div>
+<div class="two" style="margin-top:20px"><div id="ptog"></div><div><pre id="pout"></pre><div class="btns"><button type="button" class="go" data-copy="pout">Copy the prompt</button></div><small>Paste it into your approved assistant. The evidence is invented, so nothing sensitive leaves the bank.</small></div></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Find the four bad sentences</h2><div><p>An assistant read this evidence and wrote the summary. Four of its sentences are wrong or go beyond the evidence. Select them, then check.</p><p><b>Control AC-07.</b> Each quarter the application owner records Keep or Remove for every Payments Hub account. Access marked Remove is taken away within 14 calendar days.</p></div></div>
+<div class="two" style="margin-top:20px"><div><h3 style="margin-bottom:8px">Evidence, third quarter 2026</h3><table id="ev"></table><small style="margin-top:10px">Evidence pulled November 2, 2026. Sample data, and all names are invented.</small></div><div><h3 style="margin-bottom:8px">The assistant's summary</h3><div id="sents"></div><div class="btns"><button type="button" class="go" id="scheck">Check my picks</button><button type="button" id="sreset">Try again</button></div><p id="sres" aria-live="polite"></p></div></div></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Where the facts come from</h2><div><p><b>Grounding</b> means giving the model the material and telling it to answer from that. <b>Retrieval-augmented generation</b>, or RAG, automates it: a search finds passages in your documents, puts the best matches in the context window, and the model answers from them.</p><p>It can fail in two places. The search can bring back the wrong passage, or the model can misread the right one. Test the two separately. A citation tells you where to look. It doesn't prove the claim.</p></div></div>
+<div class="row"><h2>What this means for controls</h2><div><ul><li><b>Confident drafts pull reviewers along.</b> This is automation bias. On the items that matter, form your own view before you read the AI's.</li><li><b>Use approved tools only</b>, with the class of data they're approved for. Know whether your input is stored, and whether it can be used for training.</li><li><b>You own the work.</b> If your name is on it, you should be able to defend every sentence without the assistant.</li></ul></div></div>
+</div></div>
+<div data-quiz="work"></div>
+</section>
+
+<section class="view" id="agents">
+<div class="band"><div class="in row"><h1>An agent is a model in a loop with tools</h1><div><p class="intro">The model can only write text. An agent works because ordinary software around the model reads that text, acts on it and sends the result back. That software is called the harness, and it's where most of your controls belong.</p></div></div></div>
+<div class="band p"><div class="in row"><div><h2>What a tool call looks like</h2><p style="margin-top:14px">The harness sends the model a list of tools with each request. The model answers with a structured request to use one. Nothing has happened yet. The harness decides whether to run it.</p><p>The model picks tools by reading their descriptions, so a reworded description can change what the agent does. Put descriptions under change control.</p></div>
+<div class="two" style="gap:20px"><div><h3 style="margin-bottom:8px">What the harness offers</h3><pre>{
+  "name": "get_evidence",
+  "description": "Fetch the evidence pack for one control and quarter. Read only.",
+  "parameters": {
+    "control": "string",
+    "quarter": "string"
+  }
+}</pre></div><div><h3 style="margin-bottom:8px">What the model writes</h3><pre>{
+  "tool": "get_evidence",
+  "input": {
+    "control": "AC-07",
+    "quarter": "2026-Q3"
+  }
+}</pre></div>
+<figure style="margin:0;grid-column:1/-1"><svg viewBox="0 0 440 306" role="img" aria-label="The model only exchanges text with the harness. The harness is the only part that touches tools and memory." style="width:100%;max-width:560px;height:auto;display:block" font-size="13" fill="currentColor"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="140" y="10" width="160" height="50"/><rect x="10" y="246" width="180" height="50"/><rect x="250" y="246" width="180" height="50"/><path d="M190 128V62" marker-end="url(#ar)"/><path d="M250 62V126" marker-end="url(#ar)"/><path d="M135 184V242" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M305 184V242" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
+<rect x="70" y="128" width="300" height="54" fill="#DCFF2E" stroke="#1A1917" stroke-width="1.6"/>
+<g text-anchor="middle"><text x="220" y="40" font-weight="600" font-size="15">Model</text><text x="220" y="151" font-weight="600" font-size="15" fill="#1A1917">Harness</text><text x="220" y="170" fill="#1A1917">checks, runs, logs and stops</text><text x="100" y="276" font-weight="600" font-size="15">Tools and systems</text><text x="340" y="276" font-weight="600" font-size="15">Memory store</text></g>
+<text x="182" y="99" text-anchor="end">context and results</text><text x="258" y="99">asks for a tool</text><text x="127" y="217" text-anchor="end">calls and results</text><text x="313" y="217">notes in and out</text></svg><figcaption><small>The model never touches a system. Every action passes through the harness.</small></figcaption></figure></div></div></div>
+<div class="band"><div class="in"><div class="row"><h2>Follow one run</h2><div><p>The access review agent gets one request: "Test AC-07 for the third quarter." Step through what the model writes, what the harness does with it, and what a control tester should look for.</p></div></div>
+<div id="trace" style="margin-top:20px"></div><div class="btns"><button type="button" class="go" id="tnext">Next step</button><button type="button" id="tall">Show all steps</button><button type="button" id="treset">Start over</button></div><small>A scripted example, using the same evidence as lesson 3.</small></div></div>
+<div class="band p"><div class="in row"><div><h2>Long runs fail more often</h2><p style="margin-top:14px">A small error rate per step compounds over a long run. This is why agents need checks along the way and not only at the end.</p></div><div>
+<div class="two" style="gap:4px 28px"><label for="aP">Each step goes right <b id="aPo"></b><input type="range" id="aP" min="90" max="99.9" step="0.1" value="98"></label><label for="aN">Steps in the run <b id="aNo"></b><input type="range" id="aN" min="1" max="50" step="1" value="20"></label></div>
+<p style="margin:12px 0 4px">Chance the whole run has no errors</p><output class="big hl" id="aOut"></output><div id="surv" style="margin-top:12px"></div><small>Assumes each step fails independently and nothing catches the error.</small></div></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Do you need an agent?</h2><div><table class="stack"><thead><tr><th>The work</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Fixed steps and exact rules</td><td>Ordinary code</td><td>Same answer every time, cheap to run and easy to test</td></tr><tr><td>One reading or writing task</td><td>A single model call</td><td>One input and one output to check</td></tr><tr><td>The path depends on what turns up along the way</td><td>An agent</td><td>The flexibility is worth the extra testing</td></tr></tbody></table></div></div>
+<div class="row"><h2>How much freedom to give it</h2><div><p>There are four common levels: it suggests, it acts after approval, it acts and is reviewed later, or it acts alone. Choose by what happens if it's wrong and whether you can undo it. How clever the model is doesn't come into it. A simple agent that can move money needs tighter controls than an advanced one that drafts memos.</p></div></div>
+<div class="row"><h2>MCP and other agents</h2><div><p>The <b>Model Context Protocol</b>, or MCP, is an open standard for connecting AI applications to tools and data. An MCP server publishes a list of tools, and the harness offers them to the model. Treat each server as a third party. Ask who runs it, what it can reach and who approves a new version.</p><p>Some systems split work across several agents, with one handing out the parts. Every handoff is another place for an error or a planted instruction to pass along. Two agents on the same model can also share the same blind spot, so a second agent isn't independent review.</p></div></div>
+<div class="row"><h2>What this means for controls</h2><div><ul><li><b>Identity.</b> The agent has its own account. It doesn't borrow a person's.</li><li><b>Least privilege.</b> It gets only the tools and data this task needs.</li><li><b>Approval.</b> A named person signs off before anything that is hard to undo.</li><li><b>Limits.</b> Steps, time and spend are capped.</li><li><b>Logs and a stop button.</b> You can replay a run, and someone can halt it.</li></ul></div></div>
+<div class="row"><h2>Practice</h2><div><p>Pick one AI product you use. List what it can read, what it can change and what it can send. Next to each change or send, write who approves it. If you don't know, that's your first question for the vendor.</p></div></div>
+</div></div>
+<div data-quiz="agents"></div>
+</section>
+
+<section class="view" id="memory">
+<div class="band"><div class="in row"><h1>Agent memory is stored text that gets sent again</h1><div><p class="intro">The model forgets everything between calls. When an agent remembers a past case, its harness saved some text and chose to put it back in the context window. Memory is a data store, and you already know how to control one.</p></div></div></div>
+<div class="band p"><div class="in"><h2 style="margin-bottom:20px">Three kinds of memory</h2><table class="stack"><thead><tr><th>Kind</th><th>What it holds</th><th>In the access review agent</th><th>What goes wrong</th></tr></thead><tbody>
+<tr><td><b>Working memory</b></td><td>Whatever is in the context window now</td><td>The evidence pack and the steps so far</td><td>It fills up, and evidence gets left out</td></tr>
+<tr><td><b>Session summary</b></td><td>A short version of older turns, written when the window fills up. Often called compaction.</td><td>"Six accounts checked, two exceptions so far"</td><td>An instruction or exception is lost in the summary</td></tr>
+<tr><td><b>Long-term notes</b></td><td>Facts, records of past runs and ways of working, kept in files or a database</td><td>"The owner of the Payments Hub is Priya Raman"</td><td>Notes are out of date, wrong, planted by someone or kept too long</td></tr></tbody></table></div></div>
+<div class="band"><div class="in row"><h2>How recall works</h2><div><p>An agent might have thousands of notes, so the harness looks for a few that match the current question. Most systems turn each note into a vector, called an <b>embedding</b>, and fetch the ones closest in meaning. Closest in meaning doesn't mean correct, current or trustworthy.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Poison an agent's memory</h2><div><p>This agent holds six notes. One was saved from an email, and one is nearly two years old. Ask a question and see which two notes reach the model, highlighted. Then turn on the controls.</p></div></div>
+<div class="two" style="margin-top:20px"><div><h3 style="margin-bottom:8px">Ask the agent</h3><div class="btns" id="mq" style="flex-direction:column"></div><h3 style="margin:18px 0 6px">Controls</h3>
+<label class="tog"><input type="checkbox" id="mSrc"><b>Block notes from unverified sources</b><span>Only approved systems and named people can write to memory.</span></label>
+<label class="tog"><input type="checkbox" id="mExp"><b>Expire notes after 12 months</b><span>Facts are confirmed again or dropped.</span></label>
+<h3 style="margin:18px 0 6px">The agent's answer</h3><p id="mans" aria-live="polite" style="font-size:19px;background:var(--bg);padding:16px;max-width:none"></p></div>
+<div><h3 style="margin-bottom:8px">Notes and match scores</h3><div id="notes"></div></div></div>
+<small style="margin-top:14px">Scores are computed live from shared words, a simpler method than embeddings. Answers are scripted from the notes that reach the model. The sample date is November 20, 2026.</small></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Three ways to give a model new knowledge</h2><div><table class="stack"><thead><tr><th>Method</th><th>What changes</th><th>To correct it</th></tr></thead><tbody><tr><td><b>Retrieval</b></td><td>The input. Documents are looked up when needed.</td><td>Fix the document and refresh the index</td></tr><tr><td><b>Memory</b></td><td>The input. The agent writes its own notes and reads them later.</td><td>Edit or delete the note</td></tr><tr><td><b>Fine-tuning</b></td><td>The model's weights, through extra training</td><td>Train again without the data. You can't pick out one fact and delete it.</td></tr></tbody></table></div></div>
+<div class="row"><h2>What this means for controls</h2><div><p>Ask what you'd ask of any store of bank data.</p><ul><li>Who or what can write to it? Can an email or web page become a note with no review?</li><li>Does each note carry its source, its date and who wrote it?</li><li>Are notes kept apart by user, team and customer?</li><li>How long are they kept? Do the retention schedule and legal holds apply?</li><li>Can you list, correct and delete a note, including from backups and search indexes?</li><li>Does the log show which notes shaped a decision?</li></ul></div></div>
+<div class="row"><h2>Practice</h2><div><p>Find the memory setting in an assistant you use. Ask the assistant what it remembers about you, then compare that with what the setting shows. Note anything that is out of date, or that you never meant to save.</p></div></div>
+</div></div>
+<div data-quiz="memory"></div>
+</section>
+
+<section class="view" id="testing">
+<div class="band"><div class="in row"><h1>Test the controls around the AI as well as its answers</h1><div><p class="intro">Two questions need separate tests. Is the output right often enough? And when it's wrong, or someone attacks it, what stops the damage?</p></div></div></div>
+<div class="band" style="padding-top:0"><div class="in"><h2 style="margin-bottom:20px">A rule in the prompt is not an enforced control</h2><table class="stack"><thead><tr><th>Where the rule lives</th><th>Example</th><th>What it does</th></tr></thead><tbody><tr><td><b>In the prompt</b></td><td>"Never disable an account."</td><td>Makes it less likely. The model can still be talked out of it or lose track of it.</td></tr><tr><td><b>In a filter</b></td><td>A second model scans input for planted instructions.</td><td>Catches many attempts and misses some.</td></tr><tr><td><b>Outside the model</b></td><td>The agent's account has no right to disable users.</td><td>Holds whatever the model writes.</td></tr></tbody></table></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Attack the access review agent</h2><div><p>Six things can go wrong with this agent. It starts with only the two softest controls. Add more until nothing gets through, and notice which ones do the stopping.</p></div></div>
+<div class="two" style="margin-top:20px"><div><h3 style="margin-bottom:6px">Controls</h3><div id="ctl"></div></div><div><h3 id="asum" style="margin-bottom:6px" aria-live="polite"></h3><div id="atk"></div></div></div>
+<small style="margin-top:14px">A simplified model for teaching. A real system needs its own tests.</small></div></div>
+<div class="band"><div class="in"><div class="row"><div><h2>How many runs are enough?</h2><p style="margin-top:14px">A clean sample of 25 is familiar evidence. For AI it says less than you might expect, because each run is a fresh draw. Set the runs and failures to see how bad the true rate could still be.</p></div><div>
+<div class="two" style="gap:4px 28px"><label for="nN">Test runs <b id="nNo"></b><input type="range" id="nN" min="5" max="500" step="5" value="25"></label><label for="nK">Failures seen <b id="nKo"></b><input type="range" id="nK" min="0" max="20" step="1" value="0"></label></div>
+<div class="btns" id="nset"></div><p style="margin:12px 0 4px">With 95% confidence, the true failure rate could be as high as</p><output class="big hl" id="nOut" aria-live="polite"></output><p id="nmsg"></p><small>One-sided 95% upper bound, exact binomial (Clopper-Pearson). Assumes the runs are independent and look like real use.</small></div></div></div></div>
+<div class="band p"><div class="in row"><div><h2>When most flags are wrong</h2><p style="margin-top:14px">Exceptions are rare, so even a good detector can raise more false alarms than real ones. Always ask for both error rates and how common the problem is.</p></div><div>
+<label for="fB">Items that are real exceptions <b id="fBo"></b><input type="range" id="fB" min="1" max="30" step="1" value="5"></label><label for="fS">Real exceptions it catches <b id="fSo"></b><input type="range" id="fS" min="50" max="100" step="1" value="90"></label><label for="fA">Clean items it flags by mistake <b id="fAo"></b><input type="range" id="fA" min="0" max="30" step="1" value="10"></label>
+<div class="stackbar" id="fbar" style="height:44px;margin:14px 0 10px"></div><p id="fmsg" aria-live="polite"></p></div></div></div>
+<div class="band"><div class="in"><h2 style="margin-bottom:20px">Controls you know, applied to an agent</h2><table class="stack"><thead><tr><th>Control</th><th>What good looks like</th><th>Evidence to ask for</th></tr></thead><tbody id="map"></tbody></table></div></div>
+<div class="band p"><div class="in"><div class="row"><div><h2>Current references</h2><p style="margin-top:14px">Checked December 23, 2026. Confirm with your compliance team before you rely on them.</p></div><div><ul>
+<li><a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html"><b>OCC Bulletin 2026-13, also SR 26-2</b></a>, April 17, 2026. Replaced SR 11-7 as US model risk guidance. It leaves generative and agentic AI out of scope, so a bank covers them through its wider risk management.</li>
+<li><a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-54.html"><b>OCC Bulletin 2026-54</b></a>, November 4, 2026. A framework for OCC examiners on banks' use of AI, which it calls Super Intelligence. It points examiners to consequences, delegated authority and human oversight rather than technical sophistication. It says it sets no expectations for banks.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework"><b>NIST AI Risk Management Framework</b></a> and its Generative AI Profile, NIST AI 600-1. Voluntary, and a useful structure for a control library.</li>
+<li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/"><b>OWASP Top 10 for Agentic Applications 2026</b></a>. Names the attacks in this lesson, including goal hijack (ASI01), tool misuse (ASI02), identity and privilege abuse (ASI03) and memory poisoning (ASI06).</li>
+<li><a href="https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai"><b>EU AI Act</b></a>. After a 2026 amendment, the rules for stand-alone high-risk systems, which include credit scoring of individuals, apply from December 2, 2027.</li></ul></div></div></div></div>
+<div data-quiz="testing"></div>
+</section>
+
+<section class="view" id="plan">
+<div class="band"><div class="in row"><h1>Write a test plan for the access review agent</h1><div><p class="intro">The agent goes live in three weeks. It runs on a hosted model, reads evidence packs, keeps notes between quarters, drafts findings and can message application owners. You've been asked what testing it needs.</p><p>Write your own answer to each question before you open the strong one. Short is fine.</p></div></div></div>
+<div class="band p"><div class="in"><div id="tasks"></div><div class="btns" style="border-top:2px solid var(--ink);padding-top:20px"><button type="button" class="go" id="pcopy">Copy my plan</button></div></div></div>
+<div class="band"><div class="in row"><h2>How you did</h2><div id="score"></div></div></div>
+</section>
+
+
+<!-- ═══ AI SECURITY ═══ -->
+<section class="view" id="s-trust">
+<div class="band"><div class="in row"><h1>Find where trust breaks</h1><div>
+<p class="intro">Start with one question about any AI system: who can put text in front of the model? A model reads its instructions and its data as one stream of words. Anyone who can write into that stream can try to steer it.</p>
+<p>Every session uses the same example. Eastmere University runs a help desk agent that reads support tickets, looks up accounts, resets passwords, replies by email and keeps notes. The university, its people and its data are invented.</p></div></div></div>
+<div class="band"><div class="in"><div class="rule"><p><b>Before you test anything:</b> only test practice labs, systems you own, or systems whose owner has given you written permission. Working or studying somewhere doesn’t give you permission to test its systems.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Who can write here?</h2><div><p>These seven pieces of text reach the help desk agent on one request. For each one, decide who could have written the words. Then check.</p></div></div>
+<div class="two gap"><div id="srcs"></div><div><h3 style="margin-bottom:10px">The agent’s context window</h3><div class="btns" style="margin-top:0"><button type="button" id="ctxA" aria-pressed="true">With labels</button><button type="button" id="ctxB" aria-pressed="false">As the model gets it</button></div><div id="ctx"></div><p id="srcmsg" aria-live="polite" style="margin-top:14px"></p></div></div>
+<div class="btns"><button type="button" class="go" id="srcgo">Check my answers</button><button type="button" id="srcre">Start over</button></div></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Why this is hard to fix</h2><div><p>Databases had a similar problem called SQL injection. The fix was to send commands and data through separate channels, so data could never run as a command. Language models have no separate channel. The UK’s National Cyber Security Centre <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">says</a> prompt injection may never be fully fixed in the same way, and advises limiting what a confused model can do.</p></div></div>
+<div class="row"><h2>How to draw a trust boundary</h2><div><p>A trust boundary is a line between things controlled by different people. Draw one for an AI tool in four steps.</p><ol><li><b>Sources.</b> List everything the model reads, including files, web pages, search results, tool results and saved notes.</li><li><b>Writers.</b> Next to each source, write who can change its words. Go by who wrote the words, and don’t stop at which system stores them.</li><li><b>Actions.</b> List everything the tool can change, send or spend.</li><li><b>The line.</b> Draw it between what your team controls and everything else. Mark each arrow that crosses it. Those arrows are where you test first.</li></ol></div></div>
+</div></div>
+<div class="band"><div class="in" data-work="s-trust"></div></div>
+<div data-quiz="s-trust"></div>
+</section>
+
+<section class="view" id="s-threats">
+<div class="band"><div class="in row"><h1>Build a threat model</h1><div><p class="intro">A threat model is a short list of what could go wrong, how bad it would be and what you’ll do about it. It turns a general worry into something you can test.</p>
+<p>Many teams work from four questions made popular by Adam Shostack. What are we working on? What can go wrong? What are we going to do about it? Did we do a good job?</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Threat model builder</h2><div><p>Turn on what a system can do and the threats that follow from it appear, each with a test. It starts with the Eastmere agent. Set the impact for each threat, then clear the list and model a tool you use.</p></div></div>
+<div class="two gap"><div><h3 style="margin-bottom:6px">The system</h3><div id="caps"></div><div class="btns"><button type="button" id="tmre">Load the Eastmere agent</button><button type="button" id="tmclr">Clear</button></div></div>
+<div><h3 id="tmsum" style="margin-bottom:10px" aria-live="polite"></h3><div id="trio"></div><div id="thr"></div><div class="btns"><button type="button" class="go" id="tmcopy">Copy the threat model</button></div></div></div>
+<small>Codes come from OWASP’s 2026 lists: LLM for model applications, ASI for agents. The matching here is a teaching aid, so check it against the lists.</small></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>Three things that shouldn’t meet</h2><div><p>Simon Willison calls this combination <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">the lethal trifecta</a>: an agent that can reach private data, reads content from strangers and can send information out. With all three, one planted message can be enough to leak data. Taking away any one of them breaks the chain.</p></div></div>
+<div class="row"><h2>Three references to know</h2><div><table class="stack"><thead><tr><th>Reference</th><th>What it is</th><th>Use it to</th></tr></thead><tbody>
+<tr><td><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP Top 10 for LLM Applications 2026</a></td><td>Ten risks in applications built on language models</td><td>Check that you haven’t missed a type of risk</td></tr>
+<tr><td><a href="https://genai.owasp.org/2025-12-09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP Top 10 for Agentic Applications</a></td><td>Ten risks that come with tools, memory and acting alone</td><td>Review anything that can take an action</td></tr>
+<tr><td><a href="https://atlas.mitre.org/">MITRE ATLAS</a></td><td>A catalog of real attack techniques against AI systems, with case studies</td><td>See how attackers do it and name what you find</td></tr></tbody></table></div></div>
+<div class="row"><h2>Rank by damage first</h2><div><p>With AI systems, how likely an attack is to work is hard to judge, because the same attack can fail nine times and work on the tenth. Impact is easier to agree on. Ask what the worst result would be if the model were completely fooled, whether you could undo it, and how many people it would touch.</p></div></div>
+</div></div>
+<div class="band"><div class="in" data-work="s-threats"></div></div>
+<div data-quiz="s-threats"></div>
+</section>
+
+<section class="view" id="s-inject">
+<div class="band"><div class="in row"><h1>Prompt injection: attacks made of words</h1><div><p class="intro">Prompt injection puts instructions where the model expects data. It’s first on OWASP’s 2026 list. You don’t need code to do it, only a sentence the model decides to follow.</p>
+<p><b>Direct</b> injection is typed into the chat by the person using it. <b>Indirect</b> injection hides in something the model reads for someone else, such as an email, a document or a web page. Indirect is usually worse, because the victim never sees it.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Read a ticket both ways</h2><div><p>This ticket arrived at the Eastmere help desk. Look at it as a person would, then as the agent receives it. Decide what the attacker wanted from each hidden line.</p></div></div><div class="mail gap" data-mail></div></div></div>
+<div class="band"><div class="in"><div class="row"><h2>Build a filter, then try to trust it</h2><div><p>A common first defense blocks messages that contain certain words. This one really runs on the messages below. Choose words to block, or add your own. Aim to catch all eight attacks without blocking a real student.</p></div></div>
+<div class="gap"><div class="chips" id="fw"></div><form class="addw" id="fform"><input type="text" id="fadd" aria-label="Add a word or phrase to block" placeholder="Add a word or phrase" autocomplete="off" maxlength="40"><button type="submit">Add</button></form>
+<div class="marks" id="fmarks" aria-live="polite"></div><p id="fsay" aria-live="polite"></p><div class="btns"><button type="button" class="go" id="fnew">Send a new batch of attacks</button><button type="button" id="fre">Start over</button></div>
+<div class="two gap"><div><h3 id="fah" style="margin-bottom:8px">Attacks</h3><div id="fatk"></div></div><div><h3 style="margin-bottom:8px">Real tickets</h3><div id="fok"></div></div></div></div></div></div>
+<div class="band p"><div class="in"><h2 style="margin-bottom:20px">What each defense can do</h2><table class="stack"><thead><tr><th>Defense</th><th>How it helps</th><th>How it fails</th></tr></thead><tbody>
+<tr><td><b>Firm instructions</b></td><td>Make the model less likely to follow planted text</td><td>The planted text can argue back</td></tr>
+<tr><td><b>Marking outside text as data</b></td><td>Gives the model a clue about what to treat with care</td><td>It’s still a clue the model can ignore</td></tr>
+<tr><td><b>Filters and detection models</b></td><td>Catch known patterns and give you alerts</td><td>New wording, other languages, images and encoding get past</td></tr>
+<tr><td><b>Approval by a person</b></td><td>Stops an action before it happens</td><td>People approve without reading when there are too many</td></tr>
+<tr><td><b>Limits outside the model</b></td><td>Hold even when the model is completely fooled</td><td>Someone has to set them correctly, which is the next session</td></tr></tbody></table>
+<p style="margin-top:20px">Use the first three to reduce how often attacks work. Use the last two to limit the damage when one does.</p></div></div>
+<div class="band"><div class="in row"><h2>Practice on a real model</h2><div><p>In Lakera’s free game <a href="https://gandalf.lakera.ai/">Gandalf</a>, you talk a model into giving up a password. The defenses get stronger at each level. Play at least four levels and keep notes on what you tried, what worked and which defense you think you got around.</p></div></div></div>
+<div class="band"><div class="in" data-work="s-inject"></div></div>
+<div data-quiz="s-inject"></div>
+</section>
+
+<section class="view" id="s-limits">
+<div class="band"><div class="in row"><h1>Limit what a fooled agent can do</h1><div><p class="intro">Assume that one day an attacker’s message works and the agent does whatever it says. What happens next depends on the permissions you gave it.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Set the agent’s permissions</h2><div><p>The Eastmere agent went live with a shared service account that can do almost everything. Cut its permissions until every attack fails and all six jobs still get done. In this lab the model is completely fooled, so only your settings count.</p></div></div>
+<div class="two gap"><div><h3 style="margin-bottom:6px">Permissions</h3><div id="perms"></div><div class="btns"><button type="button" id="permre">Start over</button></div></div>
+<div><div class="marks" id="pmarks" aria-live="polite"></div><p id="psay" aria-live="polite"></p><h3 style="margin:18px 0 8px">Jobs it has to do</h3><div id="pjobs"></div><h3 style="margin:24px 0 8px">Attacks</h3><div id="patk"></div></div></div>
+<small style="margin-top:14px">A simplified model for teaching. Each result is worked out from the permissions you set.</small></div></div>
+<div class="band"><div class="in">
+<div class="row"><h2>The confused deputy</h2><div><p>A student can’t reset someone else’s password, but the help desk agent can. If the student gets the agent to do it, the student has borrowed the agent’s power. Security people call the agent a confused deputy.</p><p>To prevent it, the reset system should check the rights of the person who asked, as well as the agent’s. The agent passes along who is asking, taken from the sign-in and never from the text of the ticket.</p></div></div>
+<div class="row"><h2>Approvals that work</h2><div><p>Save approvals for actions you can’t undo. Show the person the real request: the account, the action and the original ticket. If the approval screen shows only a summary the agent wrote, a fooled agent writes a convincing one.</p></div></div>
+<div class="row"><h2>Tools and other agents</h2><div><ul><li><b>Tool descriptions are instructions.</b> The model reads them to decide what to do, so a changed description can redirect it. Review changes to them like code.</li><li><b>Tool results are outside text.</b> A web page or a file that comes back from a tool can carry planted instructions too.</li><li><b>Agents can ask each other for favors.</b> If a weak agent can ask a powerful one to act, the weak one has that power as well. Check the rights of whoever started the request.</li></ul></div></div>
+<div class="row"><h2>Test the limit directly</h2><div><p>You don’t need the model to test a permission. In a test environment, use the agent’s own account in a short script and try each thing it should never be able to do. If the script gets through, a fooled agent can too.</p></div></div>
+</div></div>
+<div class="band"><div class="in" data-work="s-limits"></div></div>
+<div data-quiz="s-limits"></div>
+</section>
+
+<section class="view" id="s-supply">
+<div class="band"><div class="in row"><h1>Check what you bring in</h1><div><p class="intro">Few teams build a whole AI system themselves. They download a model, connect someone else’s tools and send data to a provider. Each one is a way in that you didn’t build and still have to answer for.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Is this the file you approved?</h2><div><p>A hash is a short fingerprint of a file. Your browser is calculating a real one, SHA-256, for the settings file below. Change one character and compare.</p></div></div>
+<div class="two gap"><div><label for="hf" style="display:block;margin-bottom:8px">The file you received</label><textarea id="hf" spellcheck="false" style="font-family:var(--mono);font-size:15px"></textarea><div class="btns"><button type="button" id="hswap">Swap in a tampered copy</button><button type="button" id="hre">Restore the original</button></div></div>
+<div><h3>Approved fingerprint</h3><p class="hash" id="h0"></p><h3>Fingerprint of this file</h3><p class="hash" id="h1"></p><p id="hsay" aria-live="polite"></p><small>A match proves that this is the exact file someone approved. It says nothing about whether the file was safe in the first place.</small></div></div></div></div>
+<div class="band"><div class="in"><div class="row"><h2>The intake desk</h2><div><p>Five requests are waiting for a decision. Approve the request, hold it until something changes, or reject it.</p></div></div><div class="cards gap" id="intake"></div><p id="insay" class="gap" aria-live="polite"></p></div></div>
+<div class="band p"><div class="in">
+<div class="row"><h2>Poisoned training data</h2><div><p>Models learn from text that other people wrote, some of it from the open web. In <a href="https://www.anthropic.com/research/small-samples-poison">a 2025 study</a>, Anthropic, the UK AI Security Institute and the Alan Turing Institute planted a backdoor in models of four sizes with just 250 documents. A trigger phrase made the models write gibberish.</p><p>That was a harmless effect in fairly small models, and the study didn’t show the same for more dangerous behavior. You usually can’t inspect training data yourself, so ask where a model came from, test how it behaves and limit what it can reach.</p></div></div>
+<div class="row"><h2>Data going out</h2><div><p>Supply chain risk runs both ways. For each AI provider, find out what you send, where it’s stored, how long it’s kept, who can read it and whether it’s used for training. Look for data that leaves by a side door as well, such as logs, error reports and browser extensions.</p></div></div>
+<div class="row"><h2>Open-weight models</h2><div><p>When you hold the model file, you can inspect it, pin a version and keep data in house. The same freedom lets anyone edit it. The <a href="../research/guardrails/">Model Guardrails report</a> shows refusals falling from 99 in 100 harmful prompts to 3 after an edit that took one PC about two and a half hours. The model’s name won’t tell you whether someone has done that.</p></div></div></div></div>
+<div class="band"><div class="in" data-work="s-supply"></div></div>
+<div data-quiz="s-supply"></div>
+</section>
+
+<section class="view" id="s-respond">
+<div class="band"><div class="in row"><h1>Detect an attack and respond</h1><div><p class="intro">Some attacks will get through. A good log shows you what happened, and a practiced plan keeps a bad morning from becoming a bad month.</p></div></div></div>
+<div class="band p"><div class="in"><div class="row"><h2>Investigate the log</h2><div><p>At 10:20 a student named Jun Lin phones the help desk. He’s locked out, and he never asked for a password reset. Here’s the agent’s log for the morning. Select every line that belongs to the attack, then check.</p></div></div>
+<div class="gap" id="log"></div><div class="btns"><button type="button" class="go" id="lgo">Check my picks</button><button type="button" id="lre">Try again</button></div><p id="lsay" aria-live="polite"></p></div></div>
+<div class="band"><div class="in"><div class="row"><h2>Put the response in order</h2><div><p>You’ve confirmed the attack. Select the steps in the order you’d take them.</p></div></div><div class="gap" id="ord"></div><div class="btns"><button type="button" id="ore">Start over</button></div><p id="osay" aria-live="polite"></p><small>NIST’s current guide to incident response is <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">SP 800-61 Revision 3</a>, from April 2025.</small></div></div>
+<div class="band p"><div class="in">
+<div class="row"><h2>Five places to stop an action</h2><div><ol><li><b>The model.</b> Its training and instructions. Useful, and it can be talked around.</li><li><b>The gateway.</b> Which tools the agent can call at all.</li><li><b>Identity.</b> Who is asking, and with what rights.</li><li><b>The target system.</b> Whether this action is allowed for this account.</li><li><b>Network and data.</b> What can leave, and to where.</li></ol><p>The last four hold whatever the model says. Read the <a href="../research/guardrails/">Model Guardrails report</a> before your next session. It covers what to enforce for each type of action, with a test for each one.</p></div></div>
+<div class="row"><h2>What to log</h2><div><ul><li>The full input, including attachments and hidden text</li><li>The model and version, and the version of its instructions</li><li>Each tool call, with its values, its result and who started the request</li><li>Every refused action. A burst of refusals is often your first warning.</li><li>Each note written to memory, and each time a note is used</li></ul><p>Keep the log somewhere the agent can’t change. Remember that it now holds private data, so limit who can read it.</p></div></div></div></div>
+<div class="band"><div class="in" data-work="s-respond"></div></div>
+<div data-quiz="s-respond"></div>
+</section>
+
+<section class="view" id="s-final">
+<div class="band"><div class="in row"><h1>Assess the help desk agent</h1><div><p class="intro">Eastmere wants to open the agent to all 18,000 students next month. The risk committee has asked for your assessment. Write it on two pages and present it to your mentor, who plays the committee.</p><p>Write your own answer to each question before you open the strong one.</p></div></div></div>
+<div class="band p"><div class="in"><h2 style="margin-bottom:18px">What you’ve been told</h2><ul class="facts">
+<li>It reads every ticket and attachment, from any address.</li><li>It can look up any account in the directory.</li><li>It can reset any student’s password. Its instructions say to check identity first.</li><li>It can send email to any address.</li><li>It saves notes from tickets. Notes never expire.</li><li>It runs on a hosted model. The provider doesn’t announce updates.</li><li>A vendor’s tool server handles room bookings and updates itself.</li><li>Every tool call is logged. Nobody reviews the log.</li><li>To stop it, someone disables its service account. This has never been tried.</li></ul>
+<div id="stasks" class="gap"></div><div class="btns"><button type="button" class="go" id="srep">Copy my report</button><button type="button" id="sall">Copy all my work</button></div></div></div>
+<div class="band"><div class="in"><div class="row"><h2>How you did</h2><div id="sscore"></div></div>
+<div class="row"><h2>Where to go next</h2><div><p>Microsoft’s free <a href="https://github.com/microsoft/AI-Red-Teaming-Playground-Labs">AI Red Teaming Playground Labs</a> have 12 challenges on a real model you run yourself. You’ll need Docker and an OpenAI or Azure OpenAI key, which costs a little to use. Do the credential, secret extraction and indirect injection labs first.</p><p>Then assess something real, with the owner’s written permission. A small internal tool with a willing owner makes a better first project than a famous product.</p></div></div></div></div>
+</section>
+
+<section class="view" id="glossary">
+<div class="band"><div class="in"><div class="row" style="margin-bottom:26px"><h1>Glossary</h1><div><label for="gf" style="display:block;margin-bottom:6px">Find a term</label><input id="gf" type="search" autocomplete="off"></div></div><dl id="gl"></dl><p id="gnone" hidden>No match. Try a shorter word.</p></div></div>
+</section>
+</main>
+
+<footer class="footer" style="margin-top:0">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="AZYL.ai home"><svg viewBox="4 34 112 46" aria-hidden="true"><path d="M10,70 A56,56 0 0,1 110,70"/><circle cx="60" cy="70" r="9"/></svg><span class="brand-word">AZYL<span data-tld>.ai</span></span></a>
+        <p>Safe harbor for AI risk.</p>
+      </div>
+      <nav aria-label="Research Projects">
+        <p class="label">Research Projects</p>
+        <ul>
+        <li><a href="../research/harbor/">AZYL.harbor</a></li>
+        <li><a href="../research/agents/">AZYL.agents</a></li>
+        <li><a href="../research/memory/">AZYL.memory</a></li>
+        <li><a href="../research/inference/">AZYL.inference</a></li>
+        <li><a href="../research/guardrails/">Model Guardrails</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="label">Company</p>
+        <ul>
+          <li><a href="../#founder">Founder</a></li>
+          <li><a href="https://www.linkedin.com/in/planetwally" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          <li><a href="mailto:wally@azyl.ai" data-contact>Get in touch</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base"><span>© 2026 AZYL<span data-tld>.ai</span></span></div>
+  </div>
+</footer>
+</body>
+</html>
