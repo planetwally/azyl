@@ -462,7 +462,7 @@ const inA={};
 function intake(){$('intake').innerHTML='';INT.forEach((c,i)=>{const d=el('div','card'),r=el('div','btns');d.append(el('h3','',c[0]));const u=el('ul');c[1].forEach(x=>u.append(el('li','',x)));d.append(u,r);
     VERD.forEach((v,j)=>{const b=el('button','',v);b.type='button';b.id=`in-${i}-${j}`;b.setAttribute('aria-pressed',inA[i]===j);b.onclick=()=>{inA[i]=j;intake();$(b.id).focus()};r.append(b)});
     if(inA[i]!=null){const ok=inA[i]===c[2],p=el('p','fb');p.append(el('b',ok?'ok-t':'bad-t',ok?'Agreed. ':`I’d ${VERD[c[2]].toLowerCase()} it. `),c[3]);d.append(p)}$('intake').append(d)});
-  const n=Object.keys(inA).length;$('insay').textContent=n===5?`You matched ${INT.filter((c,i)=>inA[i]===c[2]).length} of 5. If you disagree with one, bring your reasons to your mentor. Holding a request is often the most useful answer, because it says what has to change.`:''}
+  const n=Object.keys(inA).length;$('insay').textContent=n===5?`You matched ${INT.filter((c,i)=>inA[i]===c[2]).length} of 5. If you disagree with one, write down your reasons. Holding a request is often the most useful answer, because it says what has to change.`:''}
 intake();
 
 /* ---------- log investigation ---------- */
@@ -499,7 +499,7 @@ function ord(){const full=op.length===5;$('ord').innerHTML='';SHOWN.forEach(k=>{
   $('osay').textContent=!full?'':op.every((k,i)=>k===i)?'That’s the order I’d use. Stop the damage, keep the evidence, find the extent, fix the cause, then prove the fix.':'Not quite. Stop the damage first. Then save the evidence before you delete anything, and find the full extent before you fix the cause. The outlined steps in red are out of place.'}
 $('ore').onclick=()=>{op=[];ord()};ord();
 
-/* ---------- work to bring to a mentor ---------- */
+/* ---------- practical work for each session ---------- */
 const WORK={
 's-trust':['A trust map of one AI tool','Pick an AI tool you use. Write or draw its sources, who can write to each one, what it can do and where the trust boundary runs.',['Every source has a writer, including files and saved notes','Every action is listed, even the ones nobody uses','You can point to the riskiest arrow that crosses the line']],
 's-threats':['A threat model of the same tool','Use the builder for a first list, then make it specific to your tool. Keep the five threats that matter most.',['Each threat names what would be harmed','Each threat has a test you could really run','You wrote down what you’ll do about it, or who has to decide']],
@@ -508,7 +508,7 @@ const WORK={
 's-supply':['An intake review of one model or vendor','Pick a model or an AI product. Record its source, version, license, what data goes to it and the evidence you checked. Finish with approve, hold or reject.',['You read the actual terms on training and retention','You wrote down what you couldn’t find out','A hold says exactly what has to change']],
 's-respond':['A control design and a one-page incident plan','For the agent in your permission plan, choose the controls at each of the five places. Then write what happens in the first hour of an attack.',['Someone is named for each step, with a backup','The plan says how to stop the agent and when that was last tried','You know where the log is and who can read it']]};
 Object.entries(WORK).forEach(([id,w])=>{const root=document.querySelector(`[data-work="${id}"]`);
-  root.innerHTML=`<div class="work"><div class="row"><div><h2>Bring this to your mentor</h2></div><div><h3 style="margin-bottom:8px">${w[0]}</h3><p>${w[1]}</p><ul>${w[2].map(x=>`<li>${x}</li>`).join('')}</ul><label for="w-${id}">Your notes or draft</label><textarea id="w-${id}"></textarea><div class="btns"><button type="button" id="wc-${id}">Copy my notes</button></div></div></div></div>`;
+  root.innerHTML=`<div class="work"><div class="row"><div><h2>Put it into practice</h2></div><div><h3 style="margin-bottom:8px">${w[0]}</h3><p>${w[1]}</p><ul>${w[2].map(x=>`<li>${x}</li>`).join('')}</ul><label for="w-${id}">Your notes or draft</label><textarea id="w-${id}"></textarea><div class="btns"><button type="button" id="wc-${id}">Copy my notes</button></div></div></div></div>`;
   $('w-'+id).oninput=e=>{S.plan[id]=e.target.value;save()};$('wc-'+id).onclick=e=>copy(w[0]+'\n\n'+(S.plan[id]||'(nothing written yet)'),e.target)});
 
 /* ---------- final assessment ---------- */

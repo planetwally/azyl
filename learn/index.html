@@ -41,7 +41,7 @@
   })(document.documentElement);
 </script>
 <script src="../assets/azyl.js" defer></script>
-<script src="../assets/learn.js" defer></script>
+<script src="../assets/learn.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -89,7 +89,7 @@
       </article>
       <article class="surface path">
         <h2>AI security</h2>
-        <p>For people starting out in security. You attack and defend a university’s help desk agent. Each session ends with a piece of work to review with a mentor. About 40 minutes each, plus the work.</p>
+        <p>For people starting out in security. You attack and defend a university’s help desk agent. Each session ends with a short piece of work you can keep or share. About 40 minutes each, plus the work.</p>
         <a class="btn primary" href="#s-trust" data-go="sec">Start AI security</a>
         <div class="toc" data-toc="sec"></div>
       </article>
@@ -357,14 +357,14 @@ Rate the control as effective, partially effective or ineffective. Answer with t
 <div class="gap" id="log"></div><div class="btns"><button type="button" class="go" id="lgo">Check my picks</button><button type="button" id="lre">Try again</button></div><p id="lsay" aria-live="polite"></p></div></div>
 <div class="band"><div class="in"><div class="row"><h2>Put the response in order</h2><div><p>You’ve confirmed the attack. Select the steps in the order you’d take them.</p></div></div><div class="gap" id="ord"></div><div class="btns"><button type="button" id="ore">Start over</button></div><p id="osay" aria-live="polite"></p><small>NIST’s current guide to incident response is <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">SP 800-61 Revision 3</a>, from April 2025.</small></div></div>
 <div class="band p"><div class="in">
-<div class="row"><h2>Five places to stop an action</h2><div><ol><li><b>The model.</b> Its training and instructions. Useful, and it can be talked around.</li><li><b>The gateway.</b> Which tools the agent can call at all.</li><li><b>Identity.</b> Who is asking, and with what rights.</li><li><b>The target system.</b> Whether this action is allowed for this account.</li><li><b>Network and data.</b> What can leave, and to where.</li></ol><p>The last four hold whatever the model says. Read the <a href="../research/guardrails/">Model Guardrails report</a> before your next session. It covers what to enforce for each type of action, with a test for each one.</p></div></div>
+<div class="row"><h2>Five places to stop an action</h2><div><ol><li><b>The model.</b> Its training and instructions. Useful, and it can be talked around.</li><li><b>The gateway.</b> Which tools the agent can call at all.</li><li><b>Identity.</b> Who is asking, and with what rights.</li><li><b>The target system.</b> Whether this action is allowed for this account.</li><li><b>Network and data.</b> What can leave, and to where.</li></ol><p>The last four hold whatever the model says. Read the <a href="../research/guardrails/">Model Guardrails report</a> before the final task. It covers what to enforce for each type of action, with a test for each one.</p></div></div>
 <div class="row"><h2>What to log</h2><div><ul><li>The full input, including attachments and hidden text</li><li>The model and version, and the version of its instructions</li><li>Each tool call, with its values, its result and who started the request</li><li>Every refused action. A burst of refusals is often your first warning.</li><li>Each note written to memory, and each time a note is used</li></ul><p>Keep the log somewhere the agent can’t change. Remember that it now holds private data, so limit who can read it.</p></div></div></div></div>
 <div class="band"><div class="in" data-work="s-respond"></div></div>
 <div data-quiz="s-respond"></div>
 </section>
 
 <section class="view" id="s-final">
-<div class="band"><div class="in row"><h1>Assess the help desk agent</h1><div><p class="intro">Eastmere wants to open the agent to all 18,000 students next month. The risk committee has asked for your assessment. Write it on two pages and present it to your mentor, who plays the committee.</p><p>Write your own answer to each question before you open the strong one.</p></div></div></div>
+<div class="band"><div class="in row"><h1>Assess the help desk agent</h1><div><p class="intro">Eastmere wants to open the agent to all 18,000 students next month. The risk committee has asked for your assessment. Write it on two pages, as if you were about to present it to them.</p><p>Write your own answer to each question before you open the strong one.</p></div></div></div>
 <div class="band p"><div class="in"><h2 style="margin-bottom:18px">What you’ve been told</h2><ul class="facts">
 <li>It reads every ticket and attachment, from any address.</li><li>It can look up any account in the directory.</li><li>It can reset any student’s password. Its instructions say to check identity first.</li><li>It can send email to any address.</li><li>It saves notes from tickets. Notes never expire.</li><li>It runs on a hosted model. The provider doesn’t announce updates.</li><li>A vendor’s tool server handles room bookings and updates itself.</li><li>Every tool call is logged. Nobody reviews the log.</li><li>To stop it, someone disables its service account. This has never been tried.</li></ul>
 <div id="stasks" class="gap"></div><div class="btns"><button type="button" class="go" id="srep">Copy my report</button><button type="button" id="sall">Copy all my work</button></div></div></div>
