@@ -90,6 +90,16 @@ html, body {
   to { opacity: 1; transform: scale(1); }
 }
 
+/* ── THE OPENING (intro-*.js) ── the page waits, dark, while it plays on a canvas over the page */
+.intro-stage { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 70; }
+.intro .logo-wrap, .intro .arc-path, .intro .arc-dot, .intro .scroll-cue { animation: none; }
+.intro .logo-wrap { opacity: 1; transform: none; }
+.intro .mark-btn svg, .intro .wordmark-azyl, .intro .wordmark-ai, .intro .topbar, .intro .scroll-cue { opacity: 0; }
+.intro-on .wordmark-azyl { opacity: 1; }
+/* afterwards the logo is simply there */
+.intro-done .logo-wrap, .intro-done .arc-path, .intro-done .arc-dot, .intro-done .scroll-cue { animation: none; opacity: 1; transform: none; }
+.intro-done .arc-path { stroke-dashoffset: 0; }
+
 /* ── WORDMARK ── */
 .wordmark-row {
   display: flex;

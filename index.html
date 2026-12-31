@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="assets/fonts.css"/>
-<link rel="stylesheet" href="assets/home.css"/>
+<link rel="stylesheet" href="assets/home.css?v=2"/>
 <link rel="stylesheet" href="assets/bar.css"/>
 <link rel="stylesheet" href="assets/panels.css"/>
 <script>
@@ -34,12 +34,39 @@
       e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
     });
     addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
+    // the opening plays on a fresh visit or a reload: not on the way back from another page of the site,
+    // not when a panel was asked for, and never for people who prefer reduced motion
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var type = nav ? nav.type : "navigate";
+    var inside = document.referrer.indexOf(location.origin + "/") === 0;
+    if (type !== "back_forward" && (type === "reload" || !inside) && !location.hash &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      d.classList.add("intro");
+      // there are several (assets/intro-*.js) and they take turns: this browser remembers which one it saw last
+      var openings = ["mind", "harbor"], pick;
+      try {
+        pick = openings[(openings.indexOf(localStorage.getItem("azyl-opening")) + 1) % openings.length];
+        localStorage.setItem("azyl-opening", pick);
+      } catch (e) { pick = openings[Math.floor(Math.random() * openings.length)]; }
+      var src = "assets/intro-" + pick + ".js";
+      // only that one is fetched: right away, and run once the page and home.js are ready for it
+      var early = document.createElement("link");
+      early.rel = "preload"; early.as = "script"; early.href = src;
+      document.head.appendChild(early);
+      addEventListener("DOMContentLoaded", function () {
+        var s = document.createElement("script");
+        s.src = src;
+        document.head.appendChild(s);
+      });
+      // if its script is late, drop the opening and let the page come in the simple way
+      setTimeout(function () { if (!d.classList.contains("intro-on")) d.classList.remove("intro"); }, 2500);
+    }
     // if the main script never arrives, show everything rather than leave sections hidden
     setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
   })(document.documentElement);
 </script>
 <script src="assets/azyl.js" defer></script>
-<script src="assets/home.js?v=2" defer></script>
+<script src="assets/home.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

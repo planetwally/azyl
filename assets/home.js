@@ -63,8 +63,15 @@
     return;
   }
 
-  // let the arc draw and the dot drop first, then the letters decode in and stay put
-  wait(2300).then(function () { return decode(text); });
+  // let the arc draw and the dot drop first, then the letters decode in and stay put;
+  // when the opening plays, it gives the cue instead (and if it was dropped, the simple wait applies)
+  var root = document.documentElement, begun = false;
+  function begin() { if (!begun) { begun = true; decode(text); } }
+  document.addEventListener("azyl:tagline", begin);
+  wait(2300).then(function check() {
+    if (root.classList.contains("intro")) return wait(500).then(check);
+    begin();
+  });
 })();
 
 // scrolling down the page eases the founder panel's edge in; keep going and it opens
