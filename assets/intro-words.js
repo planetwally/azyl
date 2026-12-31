@@ -7,8 +7,8 @@
 
    It is drawn live on a plain 2D canvas (no video, no WebGL, no library). Every frame is worked out from the
    clock alone, so it looks and lasts the same at 60 or 144 Hz, and a slow frame is skipped, never played late.
-   index.html decides whether it plays (the "intro" class on <html>): on a fresh visit or a reload, not when
-   coming back from another page of the site, and never with reduced motion. A click, key, scroll or touch ends it. */
+   index.html decides whether it plays (the "intro" class on <html>): every time the page is shown, but not when a
+   panel was asked for, and never with reduced motion. A click, key, scroll or touch ends it. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -326,9 +326,11 @@
   }
 
   /* ── the clock ── */
-  var clock = 0, last = 0, done = false, slow = 0, seen = 0;
+  var clock = 0, last = 0, done = false, slow = 0, seen = 0, held = 0;
   function tick(now) {
     if (done) return;
+    // coming from another page of the site, the fade between the two finishes first ("vt" is on while it runs)
+    if (root.classList.contains("vt") && now - (held = held || now) < 1000) { window.requestAnimationFrame(tick); return; }
     if (last) {
       var dt = now - last;
       // a screen that cannot keep up gets fewer lines and pixels, decided while the picture is still dark

@@ -65,13 +65,19 @@
 
   // let the arc draw and the dot drop first, then the letters decode in and stay put;
   // when the opening plays, it gives the cue instead (and if it was dropped, the simple wait applies)
-  var root = document.documentElement, begun = false;
+  var root = document.documentElement, begun;
   function begin() { if (!begun) { begun = true; decode(text); } }
+  function ready() {
+    begun = false;
+    wait(2300).then(function check() {
+      if (root.classList.contains("intro")) return wait(500).then(check);
+      begin();
+    });
+  }
   document.addEventListener("azyl:tagline", begin);
-  wait(2300).then(function check() {
-    if (root.classList.contains("intro")) return wait(500).then(check);
-    begin();
-  });
+  // the opening plays again on a page the Back button brought back: the line clears and waits for its cue
+  document.addEventListener("azyl:opening", function () { build(text); ready(); });
+  ready();
 })();
 
 // scrolling down the page eases the founder panel's edge in; keep going and it opens

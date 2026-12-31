@@ -34,33 +34,41 @@
       e.viewTransition.finished.finally(function () { d.classList.remove("vt"); });
     });
     addEventListener("pageswap", function (e) { if (e.viewTransition) d.classList.add("vt"); });
-    // the opening plays on a fresh visit or a reload: not on the way back from another page of the site,
-    // not when a panel was asked for, and never for people who prefer reduced motion
-    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    var type = nav ? nav.type : "navigate";
-    var inside = document.referrer.indexOf(location.origin + "/") === 0;
-    if (type !== "back_forward" && (type === "reload" || !inside) && !location.hash &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // the opening plays every time the page is shown: on arrival, on a reload and on the way back from another
+    // page; not when a panel was asked for, and never for people who prefer reduced motion
+    var src = "assets/intro-words.js?v=2";
+    function opening() {
+      if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+      d.classList.remove("intro-done");
       d.classList.add("intro");
-      // fetched right away, and only when it is going to play; run once the page and home.js are ready for it
-      var src = "assets/intro-words.js";
+      // if its script is late, drop the opening and let the page come in the simple way
+      setTimeout(function () { if (!d.classList.contains("intro-on")) d.classList.remove("intro"); }, 2500);
+      return true;
+    }
+    function play() {
+      var s = document.createElement("script");
+      s.src = src;
+      document.head.appendChild(s);
+    }
+    if (opening()) {
+      // fetched right away, run once the page and home.js are ready for it
       var early = document.createElement("link");
       early.rel = "preload"; early.as = "script"; early.href = src;
       document.head.appendChild(early);
-      addEventListener("DOMContentLoaded", function () {
-        var s = document.createElement("script");
-        s.src = src;
-        document.head.appendChild(s);
-      });
-      // if its script is late, drop the opening and let the page come in the simple way
-      setTimeout(function () { if (!d.classList.contains("intro-on")) d.classList.remove("intro"); }, 2500);
+      addEventListener("DOMContentLoaded", play);
     }
+    // the Back button often brings the page back just as it was left, without loading it: then it plays again
+    addEventListener("pageshow", function (e) {
+      if (!e.persisted || d.classList.contains("intro") || !opening()) return;
+      document.dispatchEvent(new CustomEvent("azyl:opening"));
+      play();
+    });
     // if the main script never arrives, show everything rather than leave sections hidden
     setTimeout(function () { if (!window.azylReady) d.classList.remove("js"); }, 4000);
   })(document.documentElement);
 </script>
 <script src="assets/azyl.js" defer></script>
-<script src="assets/home.js?v=3" defer></script>
+<script src="assets/home.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
