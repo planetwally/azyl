@@ -42,14 +42,8 @@
     if (type !== "back_forward" && (type === "reload" || !inside) && !location.hash &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       d.classList.add("intro");
-      // there are several (assets/intro-*.js) and they take turns: this browser remembers which one it saw last
-      var openings = ["mind", "harbor"], pick;
-      try {
-        pick = openings[(openings.indexOf(localStorage.getItem("azyl-opening")) + 1) % openings.length];
-        localStorage.setItem("azyl-opening", pick);
-      } catch (e) { pick = openings[Math.floor(Math.random() * openings.length)]; }
-      var src = "assets/intro-" + pick + ".js";
-      // only that one is fetched: right away, and run once the page and home.js are ready for it
+      // fetched right away, and only when it is going to play; run once the page and home.js are ready for it
+      var src = "assets/intro-words.js";
       var early = document.createElement("link");
       early.rel = "preload"; early.as = "script"; early.href = src;
       document.head.appendChild(early);
